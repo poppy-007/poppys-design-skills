@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bento grid starter · Poppy's Design Skills</title>
+<meta name="description" content="A plain HTML feature grid built to the bento rules: one hero tile, mixed tile kinds, one beat per tile played once on scroll.">
+<meta name="theme-color" content="#f5f5f2">
+<meta property="og:title" content="Bento grid starter">
+<meta property="og:image" content="og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23202124'/%3E%3Cpath d='M4 8h8M8 4v8' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<!--
+  Starter for references/bento-grids.md. Replace the product (Parcel, an invoicing tool for studios), the copy and
+  every number with the brief's real material: the stat below is a SAMPLE and must become a real, sourced figure.
+  The tile list (written before any tile was built):
+    Tile       Span   Kind        The one thing                         Moves (once, on scroll-in, 110ms apart)
+    Invoices   2 x 1  Hero UI     one invoice row turning paid            "Overdue" rolls to "Paid"
+    Paid in    1 x 1  Stat        "3 days", on the one dark tile          counts 9 -> 3
+    Receipts   1 x 1  Object      a tilted stack of receipts              the top receipt settles straight
+    Reminders  1 x 1  Component   one reminder toggle at real size        the switch slides on
+    Sources    1 x 1  Diagram     three payment sources, one ledger       the lines draw in
+  One window chrome in the grid (the hero's). No two UI tiles side by side. Each real string appears once.
+-->
+<style>
+:root {
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ground: #f5f5f2;
+  --tile: #ebebe6;
+  --tile-dark: #1d1e20;
+  --surface: #ffffff;
+  --ink: #1b1c1e;
+  --ink-2: #5c5e63;
+  --ink-inv: #f4f4f1;
+  --ink-inv-2: #a9abb0;
+  --bar: #e3e3df;
+  --bar-2: #d4d4cf;
+  --line: #e6e6e2;
+  --accent: #1f5eff;
+  --accent-ink: #ffffff;
+  --ok: #17794a;
+  --ok-bg: #e2f3e9;
+  --warn: #9a5b00;
+  --warn-bg: #fbeed7;
+  --shadow-hero: 0 0 0 1px #0000000f, 0 18px 40px -18px #1e1e3c40, 0 2px 6px #0000000a;
+  --shadow-card: 0 0 0 1px #0000000d, 0 8px 18px -10px #1e1e3c38;
+  --radius-tile: 22px;
+  --radius: 10px;
+  --pad: 28px;
+  --gap: 16px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-arrive: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --dur: 600ms;
+  --dur-press: 160ms;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+body { font: 16px/1.5 var(--font); background: var(--ground); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 64px 24px 96px; }
+.intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; margin-bottom: 32px; }
+h1 { margin: 0; font-size: clamp(36px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; max-width: 14ch; }
+.intro p { margin: 0; max-width: 34ch; color: var(--ink-2); }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px; background: var(--ink); color: var(--ink-inv); text-decoration: none; font-weight: 600; border: 0; font: inherit; font-weight: 600; cursor: pointer; transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) var(--ease-out); }
+.btn:hover { background: var(--tile-dark); }
+.btn:active { transform: scale(0.97); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---- grid: container queries recompose it; nothing is ever scaled ---- */
+.features { container-type: inline-size; }
+.grid { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); grid-template-rows: 400px auto 300px 240px 300px;
+  grid-template-areas: "hero" "stat" "obj" "comp" "diag"; }
+@container (min-width: 600px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 380px 310px 310px; grid-template-areas: "hero hero" "stat obj" "comp diag"; } }
+@container (min-width: 900px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 380px 320px; grid-template-areas: "hero hero stat" "obj comp diag"; } }
+@container (max-width: 599px) {
+  .grid { --pad: 24px; }
+  .window { width: calc(100% + 24px); }
+  .row { grid-template-columns: 28px minmax(0, 1fr) 76px; }
+  .row > :nth-child(3), .row > :nth-child(5) { display: none; }
+}
+
+.tile { position: relative; overflow: hidden; border-radius: var(--radius-tile); background: var(--tile); }
+.tile--hero { grid-area: hero; } .tile--stat { grid-area: stat; background: var(--tile-dark); color: var(--ink-inv); }
+.tile--obj { grid-area: obj; } .tile--comp { grid-area: comp; } .tile--diag { grid-area: diag; }
+/* run-in copy: bold lead, muted continuation, one size; page type, not UI type */
+.copy { position: relative; z-index: 1; margin: 0; padding: 24px var(--pad) 0; max-width: 400px; font-size: 18px; line-height: 1.4; letter-spacing: -0.01em; color: var(--ink-2); text-wrap: pretty; }
+.copy b { color: var(--ink); font-weight: 600; }
+.picture { position: absolute; bottom: 0; left: 0; right: 0; }
+
+/* ---- hero: a window in corner bleed, the only chrome in the grid ---- */
+.window { position: absolute; top: 112px; left: var(--pad); width: max(720px, calc(100% + 40px)); height: 360px; border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-hero); overflow: hidden; }
+.window-bar { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+.window-bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--bar-2); }
+.window-title { margin-left: 8px; font-size: 13px; font-weight: 600; color: var(--ink); }
+.rows { padding: 8px 16px; }
+.row { display: grid; grid-template-columns: 28px 150px 92px 84px 1fr; align-items: center; gap: 12px; height: 52px; border-bottom: 1px solid var(--line); font-size: 13px; white-space: nowrap; }
+.row:last-child { border-bottom: 0; }
+.row .av { width: 28px; height: 28px; border-radius: 50%; background: var(--bar); }
+.row .av--real { display: grid; place-items: center; background: var(--warn-bg); color: var(--warn); font-size: 12px; font-weight: 700; }
+.bar { display: block; height: 7px; border-radius: 99px; background: var(--bar); }
+.row .name { font-weight: 600; }
+.row .amount { font-variant-numeric: tabular-nums; text-align: right; }
+/* status word rolls in its own masked slot; both words share one grid cell */
+.pill-slot { display: grid; overflow: hidden; height: 24px; border-radius: 99px; justify-self: start; }
+.pill { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 99px; font-size: 12px; font-weight: 600;
+  transition: transform 420ms var(--ease-out), opacity 420ms var(--ease-out); }
+.pill--warn { background: var(--warn-bg); color: var(--warn); }
+.pill--ok { background: var(--ok-bg); color: var(--ok); }
+.pill svg { width: 12px; height: 12px; flex: none; }
+.pill--warn { transform: translateY(-100%); opacity: 0; }
+.pill--ok { transform: none; opacity: 1; }
+.armed .pill--warn { transform: none; opacity: 1; }
+.armed .pill--ok { transform: translateY(100%); opacity: 0; }
+
+/* ---- stat: one number at display size, one line ---- */
+.tile--stat { padding: 24px var(--pad) var(--pad); }
+.stat { position: relative; display: grid; gap: 8px; }
+.stat-lead { font-size: 18px; color: var(--ink-inv-2); }
+.stat-number { font-size: clamp(64px, 7.5vw, 104px); line-height: 1; letter-spacing: -0.04em; font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.stat-number small { font-size: 0.42em; letter-spacing: -0.01em; font-weight: 600; margin-left: 8px; }
+.stat-label { font-size: 15px; color: var(--ink-inv-2); max-width: 28ch; }
+.stat-digit { display: inline-block; transition: transform 380ms var(--ease-out), opacity 380ms var(--ease-out); }
+
+/* ---- object: a tilted stack of receipts, only the top one has words ---- */
+.stack { position: absolute; left: 50%; bottom: -36px; width: 200px; height: 220px; margin-left: -100px; }
+.receipt { position: absolute; inset: 0; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-card); padding: 16px; display: grid; align-content: start; gap: 8px; }
+.receipt:nth-child(1) { transform: translate(-14px, 10px) rotate(-6deg); }
+.receipt:nth-child(2) { transform: translate(12px, 4px) rotate(4deg); }
+.receipt:nth-child(3) { transform: rotate(-2deg); transition: transform var(--dur) var(--ease-arrive); }
+.armed .receipt:nth-child(3) { transform: translateY(28px) rotate(-7deg); }
+.receipt-total { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; padding-top: 8px; border-top: 1px dashed var(--line); }
+.receipt-total span:last-child { font-variant-numeric: tabular-nums; }
+.receipt-paid { justify-self: start; }
+
+/* ---- component: one reminder toggle at real size, cropped by the tile ---- */
+.control { position: absolute; left: var(--pad); right: calc(var(--pad) * -1); bottom: clamp(28px, 12%, 48px); display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 14px 0 0 14px; background: var(--surface); box-shadow: var(--shadow-card); }
+.control-text { display: grid; gap: 2px; font-size: 14px; line-height: 1.3; }
+.control-text b { font-weight: 600; }
+.control-text span { color: var(--ink-2); font-size: 13px; }
+.switch { position: relative; flex: none; width: 44px; height: 26px; border-radius: 99px; background: var(--accent); transition: background-color 200ms var(--ease-out); }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-ink); box-shadow: var(--shadow-card); transform: translateX(18px); transition: transform 320ms var(--ease-out); }
+.armed .switch { background: var(--bar-2); }
+.armed .switch::after { transform: none; }
+
+/* ---- diagram: three sources, one ledger, lines draw in ---- */
+.diagram { position: absolute; left: var(--pad); right: var(--pad); bottom: 28px; height: 150px; }
+.diagram svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.diagram path { fill: none; stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 900ms var(--ease-out); }
+.armed .diagram path { stroke-dashoffset: 1; }
+.src { position: absolute; left: 0; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-radius: 99px; background: var(--surface); box-shadow: var(--shadow-card); font-size: 13px; font-weight: 600; }
+.src:nth-of-type(1) { top: 0; } .src:nth-of-type(2) { top: 58px; } .src:nth-of-type(3) { top: 116px; }
+.src svg { width: 14px; height: 14px; position: static; }
+.ledger { position: absolute; right: 0; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 92px; height: 92px; border-radius: 20px; background: var(--ink); color: var(--ink-inv); font-size: 13px; font-weight: 600; }
+
+/* tile beats stagger in reading order */
+.tile { --i: 0; }
+.tile .pill, .tile .receipt:nth-child(3), .tile .switch, .tile .switch::after, .tile .diagram path, .tile .stat-digit { transition-delay: calc(var(--i) * 110ms + 300ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tile *, .tile *::after { transition-duration: 1ms !important; transition-delay: 0ms !important; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="intro">
+    <h1>Invoices that get paid on time</h1>
+    <p>Send, remind and reconcile in one place. <a class="btn" href="#features" style="margin-top:16px">See how it works</a></p>
+  </header>
+
+  <section class="features" id="features" aria-label="Features">
+    <div class="grid" data-grid>
+      <article class="tile tile--hero">
+        <p class="copy"><b>Every invoice, tracked.</b> See who has paid, who has opened it and who needs a nudge.</p>
+        <div class="window" aria-hidden="true" data-visual>
+          <div class="window-bar"><i></i><i></i><i></i><span class="window-title">Invoices</span></div>
+          <div class="rows">
+            <div class="row"><span class="av"></span><span class="bar" style="width:70%"></span><span class="bar" style="width:60%;justify-self:end"></span><span class="bar" style="width:64px;height:22px"></span><span class="bar" style="width:40%"></span></div>
+            <div class="row" data-real>
+              <span class="av av--real">SN</span><span class="name">Studio Nord</span><span class="amount">$4,800.00</span>
+              <span class="pill-slot">
+                <span class="pill pill--warn">Overdue</span>
+                <span class="pill pill--ok"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6.4 11.6 2.8 8l1.1-1.1 2.5 2.5 5.7-5.7 1.1 1.1z"/></svg>Paid</span>
+              </span>
+              <span class="bar" style="width:35%"></span>
+            </div>
+            <div class="row"><span class="av"></span><span class="bar" style="width:55%"></span><span class="bar" style="width:50%;justify-self:end"></span><span class="bar" style="width:58px;height:22px"></span><span class="bar" style="width:46%"></span></div>
+            <div class="row"><span class="av"></span><span class="bar" style="width:80%"></span><span class="bar" style="width:68%;justify-self:end"></span><span class="bar" style="width:64px;height:22px"></span><span class="bar" style="width:30%"></span></div>
+            <div class="row"><span class="av"></span><span class="bar" style="width:62%"></span><span class="bar" style="width:44%;justify-self:end"></span><span class="bar" style="width:52px;height:22px"></span><span class="bar" style="width:38%"></span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tile tile--stat">
+        <div class="stat">
+          <span class="stat-lead">Paid in</span>
+          <!-- SAMPLE figure: replace with a real, sourced number or swap this tile for a statement -->
+          <span class="stat-number"><span class="stat-digit" data-count-to="3" data-count-from="9">3</span><small>days</small></span>
+          <span class="stat-label">on average, once automatic reminders are on.</span>
+        </div>
+      </article>
+
+      <article class="tile tile--obj">
+        <p class="copy"><b>Receipts that file themselves.</b></p>
+        <div class="stack" aria-hidden="true" data-visual>
+          <div class="receipt"></div>
+          <div class="receipt"></div>
+          <div class="receipt">
+            <span class="bar" style="width:46%;height:8px;background:var(--bar-2)"></span>
+            <span class="bar" style="width:72%"></span>
+            <span class="bar" style="width:58%"></span>
+            <span class="bar" style="width:66%"></span>
+            <div class="receipt-total"><span>Total</span><span>$1,250.00</span></div>
+            <span class="pill pill--ok receipt-paid" style="transform:none;opacity:1">Paid</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="tile tile--comp">
+        <p class="copy"><b>Reminders you set once.</b> Polite, on schedule, never from your inbox.</p>
+        <div class="control" aria-hidden="true" data-visual>
+          <span class="switch"></span>
+          <span class="control-text"><b>Remind 3 days before due</b><span>Then every week until paid</span></span>
+        </div>
+      </article>
+
+      <article class="tile tile--diag">
+        <p class="copy"><b>Matched to the right payment.</b></p>
+        <div class="diagram" aria-hidden="true" data-visual>
+          <svg viewBox="0 0 300 150" preserveAspectRatio="none">
+            <path pathLength="1" d="M92 17 C170 17 170 75 210 75"/>
+            <path pathLength="1" d="M92 75 L210 75"/>
+            <path pathLength="1" d="M92 133 C170 133 170 75 210 75"/>
+          </svg>
+          <span class="src"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1 1 4.5V6h14V4.5zM2 7h2v5H2zm4 0h2v5H6zm4 0h2v5h-2zm3 0h1v5h-1zM1 13h14v2H1z"/></svg>Bank</span>
+          <span class="src"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M1 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v1H1zm0 3h14v5a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1zm2 3v1h4v-1z"/></svg>Card</span>
+          <span class="src"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M11 2 15 6l-4 4V7H5V5h6zM5 6v3h6v2H5v3L1 10z"/></svg>Transfer</span>
+          <span class="ledger">Ledger</span>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+<script>
+// One beat per tile, played once as that tile scrolls in; tiles that enter together stagger 110ms in
+// reading order. Without JS, or with reduced motion, every tile shows its end state (the poster).
+(() => {
+  const tiles = [...document.querySelectorAll("[data-grid] .tile")];
+  if (!tiles.length || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  tiles.forEach((t) => t.classList.add("armed"));
+  const digit = document.querySelector("[data-count-to]");
+  if (digit) digit.textContent = digit.dataset.countFrom;
+  const roll = (delay) => { // the number rolls down one step at a time, then holds
+    const from = +digit.dataset.countFrom, to = +digit.dataset.countTo; let n = from;
+    setTimeout(function step() {
+      if (n <= to) return;
+      digit.animate([{ transform: "translateY(0)", opacity: 1 }, { transform: "translateY(-30%)", opacity: 0 }], { duration: 70, easing: "ease-in" }).onfinish = () => {
+        n -= 1; digit.textContent = n;
+        digit.animate([{ transform: "translateY(30%)", opacity: 0 }, { transform: "translateY(0)", opacity: 1 }], { duration: 90 + (from - n) * 25, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+        if (n > to) setTimeout(step, 60 + (from - n) * 30);
+      };
+    }, delay);
+  };
+  const io = new IntersectionObserver((entries) => {
+    let k = 0;
+    for (const e of entries.filter((x) => x.isIntersecting).sort((a, b) => tiles.indexOf(a.target) - tiles.indexOf(b.target))) {
+      const t = e.target; io.unobserve(t);
+      t.style.setProperty("--i", k);
+      requestAnimationFrame(() => t.classList.remove("armed"));
+      if (digit && t.contains(digit)) roll(k * 110 + 300);
+      k++;
+    }
+  }, { threshold: 0.4 });
+  tiles.forEach((t) => io.observe(t));
+})();
+</script>
+</body>
+</html>

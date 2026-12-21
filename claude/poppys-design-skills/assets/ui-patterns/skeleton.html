@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skeleton to content starter · Poppy's Design Skills</title>
+<meta name="description" content="A list that loads into its own skeleton: bars in the same cells as their words, rows resolving top to bottom, refresh back through the skeleton, plus empty and error states.">
+<meta name="theme-color" content="#f4f4f2">
+<meta property="og:title" content="Skeleton to content starter">
+<meta property="og:image" content="og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23202124'/%3E%3Cpath d='M4 6h8M4 10h5' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<!--
+  Starter for references/loading-states.md. Swap fetchOrders() for the real request.
+  States to preview without visible demo controls: ?state=empty, ?state=error, ?delay=3000.
+  What makes it resolve without a jolt:
+  - each bar sits in the same grid cell as the words it stands for, so nothing moves when they arrive
+  - only the data loads: the panel, title, column heads and refresh button are real from the first frame
+  - rows resolve top to bottom, 70ms apart, each whole; the shimmer is faint, slow and stops per row
+  - the skeleton waits 250ms before showing (no flash) and then stays at least 400ms
+-->
+<style>
+:root {
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ground: #f4f4f2;
+  --surface: #ffffff;
+  --ink: #1b1c1e;
+  --ink-2: #5d5f64;
+  --line: #e8e8e4;
+  --skeleton: #ececea;
+  --skeleton-shine: #ffffffb3;
+  --accent: #1f5eff;
+  --ok: #17794a; --ok-bg: #e2f3e9;
+  --muted-bg: #efefec;
+  --err: #b42318; --err-bg: #fdecea;
+  --hover: #f1f1ee;
+  --shadow: 0 0 0 1px #0000000d, 0 12px 32px -16px #1e1e3c40;
+  --radius: 14px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 300ms;
+  --stagger: 70ms;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+body { font: 16px/1.5 var(--font); background: var(--ground); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 56px 20px 96px; }
+h1 { margin: 0 0 8px; font-size: clamp(30px, 4vw, 40px); letter-spacing: -0.025em; line-height: 1.1; text-wrap: balance; }
+.lede { margin: 0 0 28px; color: var(--ink-2); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.panel { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 24px 8px; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.title { font-size: 16px; font-weight: 600; }
+.icon-btn { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border: 0; border-radius: 10px; background: transparent; color: var(--ink-2); cursor: pointer; transition: background-color 150ms var(--ease-out), transform 160ms var(--ease-out); }
+.icon-btn:hover { background: var(--hover); }
+.icon-btn:active { transform: scale(0.94); }
+.icon-btn:disabled { opacity: 0.45; cursor: default; }
+.icon-btn svg { width: 16px; height: 16px; }
+.icon-btn[data-spin] svg { animation: spin 900ms var(--ease-out); }
+@keyframes spin { to { rotate: 360deg; } }
+
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 96px 92px; align-items: center; gap: 16px; min-height: 56px; border-top: 1px solid var(--line); font-size: 14px; white-space: nowrap; }
+.row--cols { min-height: 34px; border-top: 0; color: var(--ink-2); font-size: 13px; font-weight: 500; }
+.num { justify-items: end; text-align: right; font-variant-numeric: tabular-nums; }
+.who { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.lines { display: grid; gap: 2px; min-width: 0; line-height: 1.3; }
+.what { color: var(--ink-2); font-size: 13px; }
+.avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; font-size: 12px; font-weight: 700; color: var(--surface); background: var(--c, var(--ink-2)); }
+.badge { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 99px; font-size: 12px; font-weight: 600; background: var(--ok-bg); color: var(--ok); }
+.badge--muted { background: var(--muted-bg); color: var(--ink-2); }
+
+/* bar and words share one cell: the bar fades as its words arrive, in place */
+.slot { display: grid; align-items: center; }
+.slot > * { grid-area: 1 / 1; }
+.num.slot { justify-items: end; }
+.sk { position: relative; overflow: hidden; display: block; border-radius: 99px; background: var(--skeleton); opacity: 1;
+  transition: opacity var(--dur) var(--ease-out) calc(var(--i, 0) * var(--stagger)); }
+.sk::after { content: ""; position: absolute; inset: 0; translate: -100% 0; background: linear-gradient(90deg, transparent, var(--skeleton-shine), transparent); animation: shimmer 1.6s ease-in-out infinite; }
+.sk--line { height: 8px; } .sk--small { height: 7px; } .sk--av { width: 32px; height: 32px; } .sk--pill { height: 24px; }
+.real { opacity: 0; transition: opacity var(--dur) var(--ease-out) calc(var(--i, 0) * var(--stagger) + 60ms); }
+.row[data-ready] .sk, .panel[data-wait] .sk { opacity: 0; }
+.panel[data-wait] .sk { transition: none; }
+.row[data-ready] .sk::after { animation: none; }
+.row[data-ready] .real { opacity: 1; }
+@keyframes shimmer { to { translate: 100% 0; } }
+
+.state { display: none; padding: 28px 4px 24px; border-top: 1px solid var(--line); }
+.state p { margin: 0 0 16px; color: var(--ink-2); max-width: 44ch; }
+.state b { display: block; color: var(--ink); margin-bottom: 4px; }
+.panel[data-state="empty"] .state--empty, .panel[data-state="error"] .state--error { display: block; }
+.panel[data-state="empty"] [data-list], .panel[data-state="error"] [data-list] { display: none; }
+.btn { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--ink); color: var(--surface); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: transform 160ms var(--ease-out), background-color 150ms var(--ease-out); }
+.btn:hover { background: var(--ink-2); }
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.error-mark { color: var(--err); }
+
+@media (max-width: 480px) { .panel { padding: 16px 16px 4px; } .row { grid-template-columns: minmax(0, 1fr) 76px 88px; gap: 8px; } }
+@media (prefers-reduced-motion: reduce) {
+  .sk::after { animation: none; }
+  .sk, .real { transition-duration: 1ms; transition-delay: 0ms; }
+  .icon-btn[data-spin] svg { animation: none; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Recent orders</h1>
+  <p class="lede">The list loads into its own skeleton, so nothing jumps when the orders arrive.</p>
+
+  <section class="panel" data-panel aria-labelledby="orders-title">
+    <div class="head">
+      <div class="title" id="orders-title">This week</div>
+      <button class="icon-btn" type="button" data-refresh aria-label="Refresh orders">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M13.5 2.5v3h-3"/></svg>
+      </button>
+    </div>
+    <div data-list aria-busy="true">
+      <div class="row row--cols" aria-hidden="true"><span>Customer</span><span class="num">Amount</span><span>Status</span></div>
+      <div data-rows></div>
+    </div>
+    <div class="state state--empty"><p><b>No orders this week.</b>Share your store link and new orders will show up here.</p><button class="btn" type="button">Copy store link</button></div>
+    <div class="state state--error" role="alert"><p><b class="error-mark">Orders didn’t load.</b>Everything else still works. Check your connection and try again.</p><button class="btn" type="button" data-retry>Try again</button></div>
+    <p class="sr-only" aria-live="polite" data-live style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+  </section>
+</main>
+<template data-row>
+  <div class="row">
+    <span class="who">
+      <span class="slot"><i class="sk sk--av" aria-hidden="true"></i><span class="real avatar" data-f="initials"></span></span>
+      <span class="lines">
+        <span class="slot"><i class="sk sk--line" aria-hidden="true"></i><span class="real" data-f="who"></span></span>
+        <span class="slot"><i class="sk sk--small" aria-hidden="true"></i><span class="real what" data-f="what"></span></span>
+      </span>
+    </span>
+    <span class="slot num"><i class="sk sk--line" aria-hidden="true"></i><span class="real" data-f="amount"></span></span>
+    <span class="slot"><i class="sk sk--pill" aria-hidden="true"></i><span class="real"><span class="badge" data-f="status"></span></span></span>
+  </div>
+</template>
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const DELAY = +params.get("delay") || 1200, FORCE = params.get("state");
+  const COUNT = 5;
+  // Bar widths about the width of the words they stand for, varied row to row (px)
+  const W = [[86, 64], [70, 82], [78, 70], [62, 76], [90, 60]], AW = [56, 48, 44, 62, 50], BW = [48, 48, 70, 48, 48];
+  const COLORS = ["#2f6f5e", "#7a4fb3", "#b4572e", "#2b5fab", "#8a6d1d"];
+  const panel = document.querySelector("[data-panel]"), list = panel.querySelector("[data-list]"), rowsEl = panel.querySelector("[data-rows]");
+  const tpl = document.querySelector("template[data-row]"), live = panel.querySelector("[data-live]"), refresh = panel.querySelector("[data-refresh]");
+
+  // Build the skeleton rows once; the same nodes receive the data (no second tree swapped in)
+  const rows = Array.from({ length: COUNT }, (_, i) => {
+    const row = tpl.content.firstElementChild.cloneNode(true);
+    row.style.setProperty("--i", i);
+    const sk = row.querySelectorAll(".sk");
+    sk[1].style.width = W[i][0] + "px"; sk[2].style.width = W[i][1] + "px"; sk[3].style.width = AW[i] + "px"; sk[4].style.width = BW[i] + "px";
+    rowsEl.append(row); return row;
+  });
+
+  function fetchOrders() { // replace with the real request
+    return new Promise((res, rej) => setTimeout(() => {
+      if (FORCE === "error") return rej(new Error("network"));
+      if (FORCE === "empty") return res([]);
+      res([
+        { who: "Maya Chen", what: "Linen shirt, M", amount: "$128.00", status: "Paid" },
+        { who: "Jon Park", what: "Canvas tote", amount: "$46.00", status: "Paid" },
+        { who: "Ana Ruiz", what: "Wool scarf", amount: "$72.00", status: "Refunded" },
+        { who: "Leo Sato", what: "Field jacket, L", amount: "$310.00", status: "Paid" },
+        { who: "Ines Duarte", what: "Overshirt, S", amount: "$154.00", status: "Paid" },
+      ]);
+    }, DELAY));
+  }
+
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function load() {
+    refresh.disabled = true; list.setAttribute("aria-busy", "true");
+    const first = !rows[0].hasAttribute("data-ready");
+    if (first) { panel.setAttribute("data-wait", ""); setTimeout(() => panel.removeAttribute("data-wait"), 250); } // no skeleton flash on a fast first load
+    rows.forEach((r) => r.removeAttribute("data-ready"));         // back through the skeleton, in place
+    const started = performance.now();
+    let data, failed = false;
+    try { data = await fetchOrders(); } catch { failed = true; }
+    const shown = performance.now() - started;
+    panel.removeAttribute("data-wait");
+    if (shown > 250 && shown < 650) await wait(650 - shown);        // once visible, hold it ~400ms so it resolves, not blinks
+    list.setAttribute("aria-busy", "false"); refresh.disabled = false;
+    if (failed) { panel.dataset.state = "error"; return; }
+    if (!data.length) { panel.dataset.state = "empty"; live.textContent = "No orders this week."; return; }
+    panel.dataset.state = "ready";
+    rows.forEach((row, i) => {
+      const d = data[i];
+      if (!d) { row.hidden = true; return; }
+      row.hidden = false;
+      row.querySelector('[data-f="initials"]').textContent = d.who.split(" ").map((p) => p[0]).join("");
+      row.querySelector('[data-f="initials"]').style.setProperty("--c", COLORS[i % COLORS.length]);
+      row.querySelector('[data-f="who"]').textContent = d.who;
+      row.querySelector('[data-f="what"]').textContent = d.what;
+      row.querySelector('[data-f="amount"]').textContent = d.amount;
+      const b = row.querySelector('[data-f="status"]'); b.textContent = d.status; b.classList.toggle("badge--muted", d.status !== "Paid");
+    });
+    requestAnimationFrame(() => rows.forEach((r) => r.setAttribute("data-ready", "")));   // top to bottom via --i delays
+    live.textContent = `${data.length} orders loaded.`;
+  }
+
+  refresh.addEventListener("click", () => {
+    refresh.removeAttribute("data-spin"); void refresh.offsetWidth; refresh.setAttribute("data-spin", "");
+    load();
+  });
+  panel.querySelector("[data-retry]").addEventListener("click", () => { panel.dataset.state = "loading"; load(); });
+  load();
+})();
+</script>
+</body>
+</html>

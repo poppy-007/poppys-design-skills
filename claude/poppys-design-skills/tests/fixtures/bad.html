@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- Known-bad page: every rule listed in expect.json must fire on it. If a check stops firing here,
+     the check broke, not the page. Do not fix this page. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Bad fixture</title>
+<style>
+  body { margin: 0; font-family: Arial; background: #fff; }
+  .hero { background: linear-gradient(135deg, #7c3aed, #6366f1); padding: 80px 20px; }
+  .hero h1 { font-size: 64px; background: linear-gradient(90deg, #a855f7, #6366f1); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .faint { color: #d4d4d4; font-size: 14px; }
+  .wide { width: 1600px; height: 40px; background: #eee; }
+  button { transition: all 300ms; outline: none; padding: 2px 4px; font-size: 11px; }
+  .pulse { animation: float 2s infinite; }
+  @keyframes float { 50% { transform: translateY(-6px); } }
+  .glow { box-shadow: 0 0 24px rgba(168, 85, 247, 0.8); }
+</style>
+</head>
+<body>
+  <section class="hero">
+    <span class="badge">✨ New: AI-powered</span>
+    <h1>Revolutionary seamless synergy!</h1>
+    <p class="faint">Trusted by 10,000+ teams. Unlock the power of next-level productivity.</p>
+    <button>🚀</button> <button class="glow pulse">Get started</button>
+  </section>
+  <div class="wide"></div>
+  <figure><img src="missing-photo.jpg" width="400" height="300"><figcaption>A photo of our office</figcaption></figure>
+  <p class="faint">Low contrast body copy that nobody can read on white.</p>
+</body>
+</html>

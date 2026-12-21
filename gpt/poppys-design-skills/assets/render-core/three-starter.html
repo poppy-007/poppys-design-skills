@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three.js starter · render-core</title>
+<!-- Pin one exact version. For local files, point both entries at node_modules/three/. -->
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+} }
+</script>
+<style>
+:root { --bg: #f3eee6; --ink: #1d1a16; font: 17px/1.5 system-ui, sans-serif; /* starter only: give it the brief's display face */ color: var(--ink); }
+html, body { margin: 0; background: var(--bg); overflow-x: clip; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); min-height: 100svh; align-items: center; gap: 32px; padding: 0 5vw; }
+h1 { font-size: clamp(2.4rem, 5vw, 4.4rem); line-height: 1.02; margin: 0 0 16px; text-wrap: balance; }
+canvas { width: 100%; aspect-ratio: 1; display: block; border-radius: 28px; }
+.iwm-flat canvas { visibility: hidden; }
+.iwm-flat .slot { background: url(poster.jpg) center / contain no-repeat; } /* SLOT: a still render of the model */
+.stats { position: fixed; right: 12px; bottom: 12px; font: 12px ui-monospace, monospace; opacity: .7; }
+@media (max-width: 800px) { .hero { grid-template-columns: 1fr; padding-top: 48px; } }
+</style>
+</head>
+<body>
+<main class="hero">
+  <div><h1>Put the real object on the page.</h1><p>Drag to turn it. Swap the stand-in for your own .glb by passing <code>model</code>.</p></div>
+  <div class="slot"><canvas id="c" aria-label="Interactive 3D view of the product. Drag to rotate."></canvas></div>
+</main>
+<p class="stats" id="stats" aria-hidden="true"></p>
+<script type="module">
+import { createThreeStage } from './three-stage.mjs';
+const model = new URLSearchParams(location.search).get('model');
+const s = await createThreeStage(document.getElementById('c'), { model, fallback: !location.search.includes('nofallback') });
+window.__three = s;
+(function f(t) { s.frame(t); const q = s.governor.state; document.getElementById('stats').textContent = `${q.fps} fps · scale ${q.scale}`; requestAnimationFrame(f); })(performance.now());
+</script>
+</body>
+</html>

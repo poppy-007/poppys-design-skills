@@ -1,0 +1,4 @@
+interface:
+  display_name: "Poppy's Design Skills"
+  short_description: "Design and build premium interactive websites and apps"
+  default_prompt: "Use $poppys-design-skills to turn my idea into an original, polished, working website or interactive component."

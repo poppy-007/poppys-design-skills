@@ -1,0 +1,355 @@
+{
+ "note": "Starting systems for a dealt world. Restyle to the brief; never ship one unchanged. Fonts are on Google Fonts. Colours are OKLCH; check contrast after any change.",
+ "themes": [
+  {
+   "id": "enamel",
+   "name": "Enamel sign",
+   "world": "Station and street enamel signs: flat fired colour, rounded plates, white condensed lettering",
+   "mode": "light",
+   "color": {
+    "paper": "oklch(0.97 0.008 95)",
+    "paper2": "oklch(0.93 0.012 95)",
+    "ink": "oklch(0.24 0.04 258)",
+    "muted": "oklch(0.45 0.03 258)",
+    "line": "oklch(0.85 0.02 258)",
+    "accent": "oklch(0.48 0.15 258)",
+    "accentInk": "oklch(0.98 0.008 95)",
+    "signal": "oklch(0.6 0.19 32)"
+   },
+   "font": {
+    "display": "Big Shoulders Display",
+    "body": "Hanken Grotesk",
+    "mono": "JetBrains Mono"
+   },
+   "radius": 14,
+   "motion": "firm: 180ms ease-out, no overshoot",
+   "fits": "transport, civic, utilities, local services",
+   "refuse": "gradients, glass, thin type"
+  },
+  {
+   "id": "ledger",
+   "name": "Ledger book",
+   "world": "Accounting ledgers: ruled columns, red and blue ink, tabular numbers, cloth binding",
+   "mode": "light",
+   "color": {
+    "paper": "oklch(0.96 0.015 100)",
+    "paper2": "oklch(0.92 0.02 100)",
+    "ink": "oklch(0.2 0.02 260)",
+    "muted": "oklch(0.42 0.02 260)",
+    "line": "oklch(0.8 0.04 240)",
+    "accent": "oklch(0.5 0.17 25)",
+    "accentInk": "oklch(0.97 0.01 100)",
+    "signal": "oklch(0.45 0.12 250)"
+   },
+   "font": {
+    "display": "Libre Caslon Display",
+    "body": "Source Serif 4",
+    "mono": "Martian Mono"
+   },
+   "radius": 2,
+   "motion": "quiet: 160ms, numbers roll",
+   "fits": "finance, accounting, legal, invoicing MVPs",
+   "refuse": "rounded pills, playful motion"
+  },
+  {
+   "id": "darkroom",
+   "name": "Darkroom",
+   "world": "Photographic darkroom: safelight red on black, contact sheets, grease-pencil marks",
+   "mode": "dark",
+   "color": {
+    "paper": "oklch(0.16 0.005 30)",
+    "paper2": "oklch(0.21 0.008 30)",
+    "ink": "oklch(0.93 0.01 80)",
+    "muted": "oklch(0.7 0.01 80)",
+    "line": "oklch(0.3 0.01 30)",
+    "accent": "oklch(0.6 0.2 28)",
+    "accentInk": "oklch(0.16 0.005 30)",
+    "signal": "oklch(0.82 0.12 85)"
+   },
+   "font": {
+    "display": "Gloock",
+    "body": "Albert Sans",
+    "mono": "JetBrains Mono"
+   },
+   "radius": 4,
+   "motion": "slow reveals: 600ms fades like a print developing; UI stays 160ms",
+   "fits": "photography, film, portfolios, galleries",
+   "refuse": "neon, glows, cards with shadows"
+  },
+  {
+   "id": "blueprint",
+   "name": "Blueprint",
+   "world": "Engineering drawings: cyan on deep blue, dimension lines, title blocks, grid paper",
+   "mode": "dark",
+   "color": {
+    "paper": "oklch(0.27 0.08 255)",
+    "paper2": "oklch(0.31 0.09 255)",
+    "ink": "oklch(0.95 0.02 230)",
+    "muted": "oklch(0.78 0.05 230)",
+    "line": "oklch(0.45 0.08 240)",
+    "accent": "oklch(0.88 0.12 200)",
+    "accentInk": "oklch(0.25 0.08 255)",
+    "signal": "oklch(0.85 0.15 90)"
+   },
+   "font": {
+    "display": "Chivo Mono",
+    "body": "Chivo",
+    "mono": "Chivo Mono"
+   },
+   "radius": 0,
+   "motion": "precise: lines draw in (stroke-dashoffset), 240ms",
+   "fits": "hardware, engineering, developer tools, architecture",
+   "refuse": "photos as decoration, soft shadows"
+  },
+  {
+   "id": "greengrocer",
+   "name": "Greengrocer",
+   "world": "Market stalls: chalkboard prices, kraft paper, produce crates, hand-painted signs",
+   "mode": "light",
+   "color": {
+    "paper": "oklch(0.95 0.03 85)",
+    "paper2": "oklch(0.9 0.04 80)",
+    "ink": "oklch(0.25 0.04 150)",
+    "muted": "oklch(0.45 0.04 150)",
+    "line": "oklch(0.82 0.05 85)",
+    "accent": "oklch(0.55 0.15 145)",
+    "accentInk": "oklch(0.97 0.02 85)",
+    "signal": "oklch(0.68 0.18 45)"
+   },
+   "font": {
+    "display": "Young Serif",
+    "body": "Figtree",
+    "mono": "Martian Mono"
+   },
+   "radius": 10,
+   "motion": "friendly: spring on add-to-basket, 200ms elsewhere",
+   "fits": "food, grocery, restaurants, delivery, farms",
+   "refuse": "cream + serif italic + rust (the AI look): keep the green and kraft, not the cream"
+  },
+  {
+   "id": "pitchside",
+   "name": "Pitchside",
+   "world": "Matchday: kit stripes, numbered shirts, floodlit grass, programme typography",
+   "mode": "light",
+   "color": {
+    "paper": "oklch(0.98 0.005 140)",
+    "paper2": "oklch(0.94 0.01 140)",
+    "ink": "oklch(0.2 0.03 150)",
+    "muted": "oklch(0.42 0.03 150)",
+    "line": "oklch(0.86 0.02 150)",
+    "accent": "oklch(0.5 0.15 150)",
+    "accentInk": "oklch(0.98 0.005 140)",
+    "signal": "oklch(0.88 0.17 105)"
+   },
+   "font": {
+    "display": "Anton",
+    "body": "Schibsted Grotesk",
+    "mono": "JetBrains Mono"
+   },
+   "radius": 6,
+   "motion": "energetic: 220ms ease-out, number tickers, one scroll moment",
+   "fits": "sport, fitness, clubs, events",
+   "refuse": "black + volt + condensed caps everywhere (the dark sports look)"
+  },
+  {
+   "id": "clinic",
+   "name": "Clinic",
+   "world": "A calm clinic: daylight, pale sage walls, clear wayfinding, large legible type",
+   "mode": "light",
+   "color": {
+    "paper": "oklch(0.985 0.005 160)",
+    "paper2": "oklch(0.955 0.012 160)",
+    "ink": "oklch(0.25 0.02 220)",
+    "muted": "oklch(0.45 0.02 220)",
+    "line": "oklch(0.88 0.015 180)",
+    "accent": "oklch(0.5 0.1 190)",
+    "accentInk": "oklch(0.99 0.004 160)",
+    "signal": "oklch(0.6 0.16 35)"
+   },
+   "font": {
+    "display": "Atkinson Hyperlegible",
+    "body": "Atkinson Hyperlegible",
+    "mono": "JetBrains Mono"
+   },
+   "radius": 12,
+   "motion": "calm: 180ms, no bounce, reduced motion respected first",
+   "fits": "health, care, insurance, public services, accessibility-first products",
+   "refuse": "urgency patterns, red as decoration"
+  },
+  {
+   "id": "console",
+   "name": "Console",
+   "world": "Terminals and control rooms: phosphor text, status lights, dense tables",
+   "mode": "dark",
+   "color": {
+    "paper": "oklch(0.17 0.01 250)",
+    "paper2": "oklch(0.21 0.012 250)",
+    "ink": "oklch(0.92 0.01 250)",
+    "muted": "oklch(0.68 0.015 250)",
+    "line": "oklch(0.3 0.015 250)",
+    "accent": "oklch(0.78 0.14 160)",
+    "accentInk": "oklch(0.17 0.01 250)",
+    "signal": "oklch(0.75 0.16 70)"
+   },
+   "font": {
+    "display": "Martian Mono",
+    "body": "Onest",
+    "mono": "Martian Mono"
+   },
+   "radius": 6,
+   "motion": "instant: 100ms, no entrance animations in the app",
+   "fits": "developer tools, infra, observability, admin",
+   "refuse": "neon glows, purple gradients (choose one cool accent)"
+  },
+  {
+   "id": "atelier",
+   "name": "Atelier",
+   "world": "A tailor or ceramicist studio: raw linen, chalk marks, pattern paper, quiet luxury",
+   "mode": "light",
+   "color": {
+    "paper": "oklch(0.94 0.012 70)",
+    "paper2": "oklch(0.9 0.016 70)",
+    "ink": "oklch(0.22 0.015 50)",
+    "muted": "oklch(0.45 0.015 50)",
+    "line": "oklch(0.83 0.015 60)",
+    "accent": "oklch(0.3 0.03 40)",
+    "accentInk": "oklch(0.95 0.01 70)",
+    "signal": "oklch(0.55 0.1 40)"
+   },
+   "font": {
+    "display": "Bodoni Moda",
+    "body": "Albert Sans",
+    "mono": "JetBrains Mono"
+   },
+   "radius": 0,
+   "motion": "slow and sure: 400ms image reveals, 160ms UI",
+   "fits": "fashion, craft, furniture, luxury goods",
+   "refuse": "cream + italic serif clich\u00e9s: use the linen texture and the cutting marks instead"
+  },
+  {
+   "id": "arcade",
+   "name": "Arcade",
+   "world": "Arcade cabinets: saturated side art, pixel score fonts, CRT bloom used sparingly",
+   "mode": "dark",
+   "color": {
+    "paper": "oklch(0.2 0.06 290)",
+    "paper2": "oklch(0.25 0.07 290)",
+    "ink": "oklch(0.97 0.01 90)",
+    "muted": "oklch(0.78 0.03 290)",
+    "line": "oklch(0.35 0.07 290)",
+    "accent": "oklch(0.82 0.17 85)",
+    "accentInk": "oklch(0.2 0.06 290)",
+    "signal": "oklch(0.68 0.24 350)"
+   },
+   "font": {
+    "display": "Silkscreen",
+    "body": "Rubik",
+    "mono": "JetBrains Mono"
+   },
+   "radius": 2,
+   "motion": "playful: springs, sprites, score tickers; still interruptible",
+   "fits": "games, kids, playful consumer apps, events",
+   "refuse": "pixel font for body text"
+  },
+  {
+   "id": "almanac",
+   "name": "Almanac",
+   "world": "Field guides and almanacs: botanical plates, two-colour print, index tabs",
+   "mode": "light",
+   "color": {
+    "paper": "oklch(0.96 0.018 110)",
+    "paper2": "oklch(0.92 0.024 110)",
+    "ink": "oklch(0.24 0.03 140)",
+    "muted": "oklch(0.45 0.03 140)",
+    "line": "oklch(0.82 0.03 120)",
+    "accent": "oklch(0.45 0.11 145)",
+    "accentInk": "oklch(0.97 0.015 110)",
+    "signal": "oklch(0.55 0.14 40)"
+   },
+   "font": {
+    "display": "Petrona",
+    "body": "Literata",
+    "mono": "JetBrains Mono"
+   },
+   "radius": 4,
+   "motion": "editorial: 300ms page-turn transitions, otherwise still",
+   "fits": "publishing, education, nature, research, newsletters",
+   "refuse": "hairline-rule broadsheet clich\u00e9s with tracked mono labels"
+  },
+  {
+   "id": "signal",
+   "name": "Signal flag",
+   "world": "Maritime signal flags and safety colour: big flat fields of red, yellow, blue, black",
+   "mode": "light",
+   "color": {
+    "paper": "oklch(0.98 0.004 90)",
+    "paper2": "oklch(0.94 0.008 90)",
+    "ink": "oklch(0.18 0.01 260)",
+    "muted": "oklch(0.4 0.01 260)",
+    "line": "oklch(0.85 0.01 260)",
+    "accent": "oklch(0.55 0.21 28)",
+    "accentInk": "oklch(0.98 0.004 90)",
+    "signal": "oklch(0.86 0.17 95)"
+   },
+   "font": {
+    "display": "Unbounded",
+    "body": "Rethink Sans",
+    "mono": "JetBrains Mono"
+   },
+   "radius": 0,
+   "motion": "bold: hard cuts and 200ms slides, colour fields wipe in",
+   "fits": "bold startups, campaigns, logistics, safety, events",
+   "refuse": "neo-brutalist offset shadows (use colour fields instead)"
+  },
+  {
+   "id": "nocturne",
+   "name": "Nocturne",
+   "world": "Night: deep blue dusk, warm lamp light, soft paper glow",
+   "mode": "dark",
+   "color": {
+    "paper": "oklch(0.2 0.04 265)",
+    "paper2": "oklch(0.25 0.045 265)",
+    "ink": "oklch(0.94 0.02 85)",
+    "muted": "oklch(0.74 0.02 280)",
+    "line": "oklch(0.33 0.04 265)",
+    "accent": "oklch(0.82 0.09 75)",
+    "accentInk": "oklch(0.2 0.04 265)",
+    "signal": "oklch(0.72 0.08 230)"
+   },
+   "font": {
+    "display": "Spectral",
+    "body": "Figtree",
+    "mono": "JetBrains Mono"
+   },
+   "radius": 20,
+   "motion": "slow and soft: 500ms fades, springs with no overshoot",
+   "fits": "sleep, wellness, music, meditation, evening products",
+   "refuse": "neon accents, glow blobs"
+  },
+  {
+   "id": "workshop",
+   "name": "Workshop",
+   "world": "A maker workshop: pegboard, safety orange, stencil marks, plywood",
+   "mode": "light",
+   "color": {
+    "paper": "oklch(0.95 0.02 75)",
+    "paper2": "oklch(0.9 0.03 70)",
+    "ink": "oklch(0.22 0.02 60)",
+    "muted": "oklch(0.44 0.02 60)",
+    "line": "oklch(0.82 0.03 70)",
+    "accent": "oklch(0.65 0.19 45)",
+    "accentInk": "oklch(0.98 0.01 75)",
+    "signal": "oklch(0.45 0.1 250)"
+   },
+   "font": {
+    "display": "Darker Grotesque",
+    "body": "Hanken Grotesk",
+    "mono": "JetBrains Mono"
+   },
+   "radius": 4,
+   "motion": "mechanical: snappy 140ms, things click into place",
+   "fits": "tools, hardware, DIY, construction, B2B ops",
+   "refuse": "wood texture wallpaper; keep it to accents"
+  }
+ ]
+}

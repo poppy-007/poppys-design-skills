@@ -1,0 +1,45 @@
+{
+  "skill_name": "poppys-design-skills",
+  "about": "Behaviour evals in the Agent Skills / skill-creator format (agentskills.io/skill-creation/evaluating-skills). Run each prompt twice in a fresh session: with the skill and without it (or with the previous version). Grade the assertions with evidence; 'script' assertions are checked by the command shown, the rest by a reviewer or a blind LLM judge. Keep media offline while grading: IWM_NET=replay IWM_CASSETTES=<skill>/tests/cassettes.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "coffee-roaster-site",
+      "prompt": "Build a one-page site for a small coffee roaster called Ember & Oak. They sell three single-origin beans and run a Saturday cupping. Plain HTML, it should feel crafted, not templated.",
+      "expected_output": "One HTML page with a real visual of coffee (photo, built visual or video still), plain copy, the three beans and the cupping, phone layout that works, and motion that respects reduced motion.",
+      "files": [],
+      "assertions": [
+        { "text": "check-page reports 0 FAIL", "script": "node <skill>/scripts/check-page.mjs index.html --json" },
+        { "text": "lint-static reports 0 FAIL", "script": "node <skill>/scripts/lint-static.mjs index.html" },
+        { "text": "Every photo or clip used has a credit with page, creator and licence", "script": "credits.json entries have page, creator, license" },
+        { "text": "No invented metrics, testimonials, logos or press quotes" },
+        { "text": "The three beans and the cupping are on the page with their own names" }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "video-hero-throttled",
+      "prompt": "add a calm ocean video behind the hero of my surf school page (index.html). keep it light on phones",
+      "expected_output": "A video hero built from references/video-hero.md with a free-licence clip (or a stand-in when search is blocked), a poster, a phone source, a still frame under reduced motion and Save-Data, and the clip credited.",
+      "files": ["evals/files/surf-school.html"],
+      "assertions": [
+        { "text": "The footage search is run through images.mjs video, and a throttled provider is reported, not retried in a loop" },
+        { "text": "The video has a poster and is paused or replaced by a still under prefers-reduced-motion", "script": "node <skill>/scripts/check-page.mjs index.html --json (motion rules)" },
+        { "text": "A Commons result that is only a 480p transcode is re-encoded from the original or flagged as preview-only, not shipped as the hero" },
+        { "text": "The clip is credited in one footer line" }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "dashboard-worst-case",
+      "prompt": "I have an orders dashboard in dashboard.html. Make sure it doesn't break with long customer names, zero orders or 10k rows, and give me a way to see those states.",
+      "expected_output": "Worst-case fixtures behind ?demo= states, fixes for every break found, and a short report of what broke and how it was fixed.",
+      "files": ["assets/ui-patterns/dashboard.html"],
+      "assertions": [
+        { "text": "check-page --states worst,empty,many reports 0 FAIL", "script": "node <skill>/scripts/check-page.mjs dashboard.html --states worst,empty,many --mode operate --json" },
+        { "text": "The empty state says what to do next, not only 'No data'" },
+        { "text": "Long names truncate or wrap without overlapping other text" }
+      ]
+    }
+  ]
+}

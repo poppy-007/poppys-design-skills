@@ -1,0 +1,1315 @@
+[
+ {
+  "id": "onboarding-first-value",
+  "kind": "screen",
+  "name": "Onboarding that reaches first value",
+  "tags": [
+   "onboarding",
+   "signup",
+   "activation",
+   "mvp"
+  ],
+  "when": "Any product where the first session decides retention.",
+  "how": "Ask only what changes the first screen (1 to 3 questions), prefill a working example or template, land the user inside the product with one obvious next action. Progress shown as the real object filling in, not a step counter.",
+  "avoid": "Tours of empty UI, 6-step wizards, asking for data you could infer.",
+  "build": "Native form + one route; state in URL so refresh keeps progress.",
+  "look": "Mobbin \"onboarding\" flows; SaaSUI onboarding; Page Flows onboarding",
+  "ui": "stepper form progress"
+ },
+ {
+  "id": "empty-state-teaches",
+  "kind": "screen",
+  "name": "Empty state that teaches by doing",
+  "tags": [
+   "empty-state",
+   "onboarding",
+   "list",
+   "dashboard",
+   "mvp"
+  ],
+  "when": "Every list, board, inbox or dashboard on day one.",
+  "how": "Show what the filled screen will look like (ghosted sample rows or a one-click sample dataset), one primary action that creates the first real item, and a single line on why it matters.",
+  "avoid": "A lone illustration with \"Nothing here yet\".",
+  "build": "Component with three states: empty, loading skeleton matching final layout, error with retry.",
+  "look": "SaaSUI empty states; Mobbin \"empty state\"; Refero empty state",
+  "ui": "empty state"
+ },
+ {
+  "id": "command-menu",
+  "kind": "screen",
+  "name": "Command menu",
+  "tags": [
+   "command",
+   "search",
+   "keyboard",
+   "navigation",
+   "power-user",
+   "app"
+  ],
+  "when": "Apps with more than ~10 destinations or actions.",
+  "how": "Cmd/Ctrl+K opens a centred palette; fuzzy search over pages, actions and recent items; arrow keys + Enter; groups with headings; shows shortcut hints so users learn them.",
+  "avoid": "Only searching pages; no keyboard focus trap; slow open animation (keep under 150ms or none).",
+  "build": "cmdk (shadcn Command) or React Aria; open with scale 0.98 to 1 + opacity, 120ms ease-out.",
+  "look": "Mobbin \"command menu\"; 21st.dev \"command\"; shadcn Command",
+  "ui": "command menu kbd"
+ },
+ {
+  "id": "dashboard-one-question",
+  "kind": "screen",
+  "name": "Dashboard that answers one question",
+  "tags": [
+   "dashboard",
+   "analytics",
+   "data",
+   "overview",
+   "mvp",
+   "operate"
+  ],
+  "when": "Home screen of a data or operations product.",
+  "how": "Lead with the one number or list the user opens the app for, with its change and comparison period; then the 2 to 3 views that explain it; filters and date range in one bar; every chart has an empty, loading and error state.",
+  "avoid": "A grid of 8 equal KPI cards; invented metrics; charts with no axis labels.",
+  "build": "Tabular figures; one chart library; skeletons shaped like the final chart.",
+  "look": "SaaSUI dashboards; Mobbin \"dashboard\"; shadcn blocks dashboard",
+  "ui": "stat chart card"
+ },
+ {
+  "id": "settings-sectioned",
+  "kind": "screen",
+  "name": "Settings that scale",
+  "tags": [
+   "settings",
+   "account",
+   "preferences",
+   "app"
+  ],
+  "when": "Any product past the first release.",
+  "how": "Left list of sections (or tabs on mobile), each section a column of label/description/control rows; save per row with inline confirmation, or one sticky save bar when changes are batched; danger zone last and separated.",
+  "avoid": "One endless form with a single save at the bottom.",
+  "build": "Native inputs, optimistic update with rollback on error, toast only for failures.",
+  "look": "Mobbin \"settings\"; SaaSUI settings; Refero settings",
+  "ui": "form switch tabs"
+ },
+ {
+  "id": "pricing-decision",
+  "kind": "screen",
+  "name": "Pricing that makes the decision easy",
+  "tags": [
+   "pricing",
+   "plans",
+   "checkout",
+   "persuade"
+  ],
+  "when": "Pricing page or in-app upgrade.",
+  "how": "Two or three plans, one recommended by position and weight (not a glowing badge); monthly/yearly toggle that animates the numbers; a comparison table below for the detail; the plan CTA repeats the plan name.",
+  "avoid": "Five plans; feature lists with 20 ticks; fake \"most popular\".",
+  "build": "Number roll on toggle (tabular figures, 200ms); table with sticky header.",
+  "look": "SaaSFrame pricing; Saaspo pricing; Land-book pricing",
+  "ui": "pricing toggle card"
+ },
+ {
+  "id": "auth-minimal",
+  "kind": "screen",
+  "name": "Sign-in that gets out of the way",
+  "tags": [
+   "auth",
+   "signin",
+   "signup",
+   "login"
+  ],
+  "when": "Every product with accounts.",
+  "how": "One column, email first with magic link or passkey, social providers as secondary; errors inline under the field; the product visible beside or behind the form on desktop.",
+  "avoid": "Password rules shown only after failure; CAPTCHAs up front.",
+  "build": "Native form, autocomplete attributes, passkey via WebAuthn when the stack supports it.",
+  "look": "Mobbin \"sign in\"; Refero auth",
+  "ui": "login sign in otp"
+ },
+ {
+  "id": "table-inline-edit",
+  "kind": "screen",
+  "name": "Data table with inline edit",
+  "tags": [
+   "table",
+   "crud",
+   "list",
+   "data",
+   "operate"
+  ],
+  "when": "Admin, CRM, inventory, any list of records.",
+  "how": "Sticky header, column sort, a filter bar with chips, row selection with a bulk action bar that slides up, inline edit on double-click or Enter, row detail in a side sheet so the list keeps its place.",
+  "avoid": "Modal for every edit; pagination with no count.",
+  "build": "TanStack Table or native table; virtualise past ~500 rows.",
+  "look": "Mobbin \"table\"; shadcn data-table; Kibo UI",
+  "ui": "data table input"
+ },
+ {
+  "id": "kanban-board",
+  "kind": "screen",
+  "name": "Board with drag between columns",
+  "tags": [
+   "kanban",
+   "board",
+   "drag",
+   "workflow"
+  ],
+  "when": "Workflow and pipeline products.",
+  "how": "Columns as states, cards show 2 to 3 fields; drag lifts the card (scale 1.02, shadow), placeholder opens where it will land, drop settles with a spring; keyboard move with space + arrows.",
+  "avoid": "Drag with no keyboard path; cards that reflow everything on hover.",
+  "build": "dnd-kit or pragmatic-drag-and-drop; FLIP for the reflow.",
+  "look": "Kibo UI kanban; Mobbin \"board\"",
+  "ui": "kanban"
+ },
+ {
+  "id": "editor-canvas",
+  "kind": "screen",
+  "name": "Document or canvas editor",
+  "tags": [
+   "editor",
+   "canvas",
+   "document",
+   "creation",
+   "tool"
+  ],
+  "when": "Creation tools (docs, design, diagrams).",
+  "how": "The canvas is the screen; tools in a floating bar near the work, properties in a contextual panel, slash or Cmd+K for everything else; autosave with a quiet status; multiplayer cursors only when real.",
+  "avoid": "Toolbars on all four sides; a save button.",
+  "build": "ProseMirror/Tiptap/Lexical for text; tldraw for canvas.",
+  "look": "Mobbin \"editor\"; Refero editor",
+  "ui": "editor"
+ },
+ {
+  "id": "checkout-single",
+  "kind": "screen",
+  "name": "Single-page checkout",
+  "tags": [
+   "checkout",
+   "ecommerce",
+   "cart",
+   "payment"
+  ],
+  "when": "Shops and paid signups.",
+  "how": "Summary always visible, address autocomplete, express wallets first, total updates live, one button with the amount on it.",
+  "avoid": "Account creation before payment; surprise fees at the last step.",
+  "build": "Payment provider elements in test mode for the MVP.",
+  "look": "Mobbin \"checkout\"; Baymard checkout research",
+  "ui": "checkout form input"
+ },
+ {
+  "id": "notifications-inbox",
+  "kind": "screen",
+  "name": "Notifications inbox",
+  "tags": [
+   "notifications",
+   "inbox",
+   "activity",
+   "feed"
+  ],
+  "when": "Collaborative products.",
+  "how": "Grouped by object, unread dot, mark-all-read, each item links to the exact place; quiet settings per type.",
+  "avoid": "Toasts for everything; badges that never clear.",
+  "build": "Popover on desktop, full screen on mobile.",
+  "look": "Mobbin \"notifications\"",
+  "ui": "notification list badge"
+ },
+ {
+  "id": "ai-chat-workspace",
+  "kind": "screen",
+  "name": "AI chat with artifacts",
+  "tags": [
+   "ai",
+   "chat",
+   "assistant",
+   "agent",
+   "llm"
+  ],
+  "when": "AI products.",
+  "how": "Conversation on one side, the thing being made on the other; streaming text with a stop button; tool steps collapsed into one line each; suggested first prompts that show range.",
+  "avoid": "A bare chat box with no example of what it can do.",
+  "build": "AI SDK Elements or your own stream renderer; respect reduced motion in the typing effect.",
+  "look": "Mobbin \"AI chat\"; shadcn registry ai-elements",
+  "ui": "ai chat prompt input"
+ },
+ {
+  "id": "mobile-bottom-sheet",
+  "kind": "screen",
+  "name": "Bottom sheet on mobile",
+  "tags": [
+   "mobile",
+   "sheet",
+   "drawer",
+   "gesture"
+  ],
+  "when": "Any secondary panel on phones.",
+  "how": "Sheet from the bottom with a grab handle, drag to dismiss with velocity, snap points, background scales slightly; on desktop the same content opens as a side panel or dialog.",
+  "avoid": "Desktop modals squeezed onto a phone.",
+  "build": "Vaul (shadcn Drawer) or motion-core gestures.",
+  "look": "Mobbin \"bottom sheet\"",
+  "ui": "drawer sheet"
+ },
+ {
+  "id": "hero-working-product",
+  "kind": "section",
+  "name": "Hero with the product working",
+  "tags": [
+   "hero",
+   "landing",
+   "persuade",
+   "product"
+  ],
+  "when": "Any product with a UI worth showing.",
+  "how": "Headline of 7 words or fewer, one sentence, primary action, and the real product (or its core action) running in the first viewport so the visitor can try it.",
+  "avoid": "A screenshot inside a fake browser chrome with a gradient blob behind it.",
+  "build": "Built live from the product components, or a looped capture via images.mjs capture.",
+  "look": "Godly; Supahero; Land-book heroes",
+  "ui": "hero"
+ },
+ {
+  "id": "hero-object",
+  "kind": "section",
+  "name": "Hero built around one object",
+  "tags": [
+   "hero",
+   "landing",
+   "object",
+   "brand",
+   "physical"
+  ],
+  "when": "Physical products, brands with an iconic object.",
+  "how": "One object at large scale, cropped by the viewport, copy set into its negative space; the object reacts to pointer or scroll.",
+  "avoid": "Small product photo centred on a gradient.",
+  "build": "Photo with a mask, or creative-core geometry/WebGL for a 3D object.",
+  "look": "Godly; Awwwards SOTD; Siteinspire"
+ },
+ {
+  "id": "logo-proof-real",
+  "kind": "section",
+  "name": "Proof that is real",
+  "tags": [
+   "social-proof",
+   "logos",
+   "testimonials",
+   "trust"
+  ],
+  "when": "Only when the user has real customers or quotes.",
+  "how": "One strong quote with name, role and photo beats a wall of ten; logos in their own colours dimmed to one tone; numbers only when sourced.",
+  "avoid": "Invented logos, fake testimonials, \"Trusted by 10,000+ teams\" without a source.",
+  "build": "Marked slots when the material does not exist yet.",
+  "look": "Saaspo social proof; Land-book"
+ },
+ {
+  "id": "feature-show-not-list",
+  "kind": "section",
+  "name": "Features shown, not listed",
+  "tags": [
+   "features",
+   "landing",
+   "product",
+   "sections"
+  ],
+  "when": "Feature sections on product pages.",
+  "how": "Each feature gets its own composition: a small working demo or a cropped real screen at legible size, a 4 to 8 word heading, one sentence. Vary the layout between features.",
+  "avoid": "Three icon cards in a row, repeated four times.",
+  "build": "Product motion graphic per feature (product-motion-graphics.md).",
+  "look": "Saaspo features; Godly; SaaSFrame"
+ },
+ {
+  "id": "bento-real-content",
+  "kind": "section",
+  "name": "Bento grid with real content",
+  "tags": [
+   "bento",
+   "grid",
+   "features",
+   "overview"
+  ],
+  "when": "Overviews with 4 to 7 capabilities of different weight.",
+  "how": "Cells sized by importance, each cell shows something real (a live control, a cropped screen, a number with its source); one cell is interactive.",
+  "avoid": "Equal cells with an icon and two lines each; gradient borders.",
+  "build": "CSS grid with named areas; container queries for cell content.",
+  "look": "BentoGrids; Magic UI bento; Godly",
+  "ui": "bento grid"
+ },
+ {
+  "id": "scroll-story",
+  "kind": "section",
+  "name": "Scroll story for a process",
+  "tags": [
+   "scroll",
+   "storytelling",
+   "process",
+   "how-it-works"
+  ],
+  "when": "Explaining a sequence (how it works, a journey, a transformation).",
+  "how": "A pinned stage where one object changes as text steps scroll past; each step changes something visible; scrubbing back reverses cleanly.",
+  "avoid": "Numbered step cards; pinning longer than 3 screens.",
+  "build": "GSAP ScrollTrigger pin + scrub from motion-core/scroll.mjs; reduced motion shows the steps as static frames.",
+  "look": "GSAP Showcase; Codrops; Godly"
+ },
+ {
+  "id": "comparison-honest",
+  "kind": "section",
+  "name": "Honest comparison",
+  "tags": [
+   "comparison",
+   "alternatives",
+   "versus",
+   "table"
+  ],
+  "when": "When buyers compare with a known alternative.",
+  "how": "A short table of the 5 to 7 things that actually differ, including one where the alternative wins; link to sources.",
+  "avoid": "Ticks for us, crosses for everyone else on 20 rows.",
+  "build": "Semantic table, sticky first column on mobile.",
+  "look": "SaaSFrame comparison pages"
+ },
+ {
+  "id": "faq-objections",
+  "kind": "section",
+  "name": "FAQ that answers objections",
+  "tags": [
+   "faq",
+   "objections",
+   "conversion"
+  ],
+  "when": "Before the final CTA.",
+  "how": "The 5 to 8 real objections (price, switching, data, cancel) answered in two sentences each; details/summary so it works without JS.",
+  "avoid": "Questions nobody asks; 25 items.",
+  "build": "Native details/summary with a height animation via interpolate-size or grid-rows.",
+  "look": "Land-book FAQ; Saaspo",
+  "ui": "faq accordion"
+ },
+ {
+  "id": "closing-cta",
+  "kind": "section",
+  "name": "Closing action that earns the click",
+  "tags": [
+   "cta",
+   "footer",
+   "conversion"
+  ],
+  "when": "End of every landing page.",
+  "how": "Restate the outcome in new words, repeat the primary action in its working form (an input, a demo), then a footer that ends the page.",
+  "avoid": "A purple gradient band with \"Ready to get started?\".",
+  "build": "Same component as the hero action so state carries.",
+  "look": "Saaspo CTA; Land-book"
+ },
+ {
+  "id": "footer-mast",
+  "kind": "section",
+  "name": "Footer as a mast",
+  "tags": [
+   "footer",
+   "brand",
+   "wordmark"
+  ],
+  "when": "Brands with a strong wordmark.",
+  "how": "Wordmark set very large across the width, links in a quiet grid above, legal line below.",
+  "avoid": "Four columns of 20 links on a tiny page.",
+  "build": "Fluid type with clamp() and container units.",
+  "look": "Godly footers; Siteinspire",
+  "ui": "footer"
+ },
+ {
+  "id": "press-scale",
+  "kind": "motion",
+  "name": "Press feedback",
+  "tags": [
+   "micro-interaction",
+   "button",
+   "press",
+   "feedback"
+  ],
+  "when": "Every button and tappable card.",
+  "how": "Scale to 0.97 on :active over 100ms ease-out, release with a short spring; no motion on hover for high-frequency controls.",
+  "avoid": "Bouncy scale on hover; transition: all.",
+  "build": "CSS transform transition; motion-craft.md durations.",
+  "look": "Emil Kowalski articles; Animata micro-interactions"
+ },
+ {
+  "id": "number-roll",
+  "kind": "motion",
+  "name": "Numbers that roll",
+  "tags": [
+   "numbers",
+   "counter",
+   "pricing",
+   "data",
+   "micro-interaction"
+  ],
+  "when": "Pricing toggles, live counters, stats that change.",
+  "how": "Each digit slides vertically to its new value, tabular figures so width never jumps, 200 to 300ms ease-out; announce the final value to screen readers.",
+  "avoid": "Counting up from 0 on scroll for static numbers.",
+  "build": "NumberFlow, Motion, or GSAP; aria-live polite.",
+  "look": "Magic UI number ticker; Motion examples",
+  "ui": "number ticker counter"
+ },
+ {
+  "id": "shared-layout",
+  "kind": "motion",
+  "name": "Shared element transition",
+  "tags": [
+   "layout",
+   "transition",
+   "morph",
+   "navigation",
+   "list-detail"
+  ],
+  "when": "List to detail, card to modal, tab indicator.",
+  "how": "The clicked element morphs into its new position and size (FLIP); everything else cross-fades; under 300ms in product UI.",
+  "avoid": "Fading the whole page out and in.",
+  "build": "View Transitions API (same-document) or Motion layoutId or GSAP Flip.",
+  "look": "Motion examples layout; Motion Primitives; Chrome view transitions demos"
+ },
+ {
+  "id": "tab-indicator",
+  "kind": "motion",
+  "name": "Sliding tab indicator",
+  "tags": [
+   "tabs",
+   "navigation",
+   "indicator",
+   "micro-interaction"
+  ],
+  "when": "Tabs, segmented controls, nav.",
+  "how": "One indicator element moves and resizes to the active tab; text colour swaps at the midpoint.",
+  "avoid": "Each tab animating its own underline in.",
+  "build": "CSS anchor positioning where supported, else Motion layoutId or FLIP.",
+  "look": "Animate UI tabs; Motion Primitives",
+  "ui": "tabs animated"
+ },
+ {
+  "id": "staggered-entrance",
+  "kind": "motion",
+  "name": "One entrance per view",
+  "tags": [
+   "entrance",
+   "hero",
+   "load",
+   "choreography"
+  ],
+  "when": "First viewport on load.",
+  "how": "Headline, sentence, action, visual enter in that order, 40 to 60ms apart, 400ms each, translate 8 to 12px + opacity; content visible without JS.",
+  "avoid": "Every section fading up on scroll; uniform 100ms stagger on 20 items.",
+  "build": "motion-core/motion.mjs entrance; choreograph rules in motion-craft.md.",
+  "look": "Godly; GSAP Showcase"
+ },
+ {
+  "id": "scroll-scrub-reveal",
+  "kind": "motion",
+  "name": "Scroll-scrubbed reveal",
+  "tags": [
+   "scroll",
+   "reveal",
+   "storytelling",
+   "progress"
+  ],
+  "when": "One moment in the middle of a page.",
+  "how": "Progress tied to scroll position (not a trigger), reversible, one property family (clip-path or transform).",
+  "avoid": "Scroll-jacking; more than one scrubbed scene per page.",
+  "build": "CSS scroll-driven animations (animation-timeline: view()) with a GSAP ScrollTrigger fallback.",
+  "look": "Codrops; scroll-driven-animations.style; GSAP Showcase"
+ },
+ {
+  "id": "text-split-reveal",
+  "kind": "motion",
+  "name": "Split text reveal",
+  "tags": [
+   "text",
+   "type",
+   "headline",
+   "kinetic"
+  ],
+  "when": "A single display headline that carries the idea.",
+  "how": "Lines (not letters) rise from a mask, 60ms apart; the split is undone after the animation so text stays selectable and accessible.",
+  "avoid": "Letter-by-letter typewriter on body copy; scrambled text on every heading.",
+  "build": "GSAP SplitText (free since 3.13) with aria handling; motion-core vector.mjs.",
+  "look": "GSAP SplitText demos; Codrops typography",
+  "ui": "text reveal"
+ },
+ {
+  "id": "magnetic-cursor",
+  "kind": "motion",
+  "name": "Magnetic or contextual cursor",
+  "tags": [
+   "cursor",
+   "pointer",
+   "hover",
+   "experience"
+  ],
+  "when": "Experience-mode sites with few, large targets.",
+  "how": "Targets pull the pointer slightly within a radius; cursor changes shape to label the action (drag, play, view).",
+  "avoid": "Custom cursors on product UI; hiding the system cursor on text.",
+  "build": "motion-core gestures + quickTo; disable on touch and reduced motion.",
+  "look": "Awwwards; Codrops cursor demos",
+  "ui": "cursor magnetic"
+ },
+ {
+  "id": "drag-physics",
+  "kind": "motion",
+  "name": "Drag with momentum",
+  "tags": [
+   "drag",
+   "gesture",
+   "physics",
+   "carousel",
+   "tactile"
+  ],
+  "when": "Carousels, sliders, playful objects.",
+  "how": "1:1 tracking while held, release with velocity, spring to the nearest snap; interruptible at any time.",
+  "avoid": "Easing curves that ignore release velocity.",
+  "build": "motion-core/gestures.mjs Draggable + Inertia, or creative-core physics.",
+  "look": "Emil Kowalski (gestures); Motion examples drag"
+ },
+ {
+  "id": "toast-stack",
+  "kind": "motion",
+  "name": "Stacked toasts",
+  "tags": [
+   "toast",
+   "notification",
+   "feedback"
+  ],
+  "when": "Feedback for background actions.",
+  "how": "Toasts stack with depth (scale and offset), expand on hover, swipe to dismiss, pause timers while hovered.",
+  "avoid": "A toast for every success; toasts that cover the primary action.",
+  "build": "Sonner.",
+  "look": "Sonner docs",
+  "ui": "toast"
+ },
+ {
+  "id": "skeleton-to-content",
+  "kind": "motion",
+  "name": "Skeleton to content",
+  "tags": [
+   "loading",
+   "skeleton",
+   "data"
+  ],
+  "when": "Any data view.",
+  "how": "Skeleton matches the final layout exactly; content cross-fades in 150ms without layout shift; spinners only for actions under 1s.",
+  "avoid": "Shimmering grey boxes of the wrong size.",
+  "build": "CSS only; reserve space with aspect-ratio.",
+  "look": "SaaSUI loading states",
+  "ui": "skeleton"
+ },
+ {
+  "id": "theme-transition",
+  "kind": "motion",
+  "name": "Theme change as a moment",
+  "tags": [
+   "theme",
+   "dark-mode",
+   "palette",
+   "brand"
+  ],
+  "when": "Products with light/dark or brand themes.",
+  "how": "A circular clip-path wipe from the toggle position using the View Transitions API, or a smooth OKLab blend of tokens.",
+  "avoid": "Every element transitioning colour on its own timer.",
+  "build": "document.startViewTransition + clip-path; motion-core theme.mjs.",
+  "look": "Chrome view transitions demos; Magic UI"
+ },
+ {
+  "id": "product-demo-loop",
+  "kind": "motion",
+  "name": "Product demo loop",
+  "tags": [
+   "demo",
+   "product",
+   "motion-graphic",
+   "hero",
+   "feature"
+  ],
+  "when": "Showing a workflow in a feature section or hero.",
+  "how": "A 6 to 12s loop of one job done end to end in real UI with a cursor; pauses off-screen; still frame for reduced motion.",
+  "avoid": "Fake UI of a product that exists; 30s loops; autoplay video with sound.",
+  "build": "product-motion-graphics.md + GSAP timeline.",
+  "look": "Stageshow skill; Godly; SaaSFrame"
+ },
+ {
+  "id": "marquee-meaningful",
+  "kind": "motion",
+  "name": "Marquee with meaning",
+  "tags": [
+   "marquee",
+   "ticker",
+   "logos"
+  ],
+  "when": "Live or long lists (changelogs, cities, real customers).",
+  "how": "Pauses on hover and focus, duplicated content aria-hidden, speed in px/s not duration.",
+  "avoid": "A logo marquee of invented brands.",
+  "build": "CSS keyframes on transform; prefers-reduced-motion stops it.",
+  "look": "Magic UI marquee",
+  "ui": "marquee"
+ },
+ {
+  "id": "hover-reveal-media",
+  "kind": "motion",
+  "name": "Hover-reveal media on lists",
+  "tags": [
+   "hover",
+   "list",
+   "media",
+   "editorial"
+  ],
+  "when": "Text lists of projects, products or articles.",
+  "how": "Hovering a row shows its image following the pointer with lag; on touch the image sits inline.",
+  "avoid": "Hover-only information on mobile.",
+  "build": "quickTo for follow; pointer: fine media query.",
+  "look": "Codrops; Godly"
+ },
+ {
+  "id": "shader-background",
+  "kind": "motion",
+  "name": "Procedural visual that means something",
+  "tags": [
+   "shader",
+   "webgl",
+   "background",
+   "generative"
+  ],
+  "when": "Tech, music, data brands where the visual can encode something real.",
+  "how": "A shader driven by real input (audio, data, pointer, scroll), low resolution, paused off-screen, static fallback.",
+  "avoid": "Random gradient blobs; a shader that drains battery behind a text page.",
+  "build": "creative-core webgl2.mjs; shader-rendering.md.",
+  "look": "Shadertoy; Lusion Labs; Mesh3D"
+ },
+ {
+  "id": "animated-icons",
+  "kind": "motion",
+  "name": "Icons that animate on state",
+  "tags": [
+   "icons",
+   "micro-interaction",
+   "state"
+  ],
+  "when": "Toggles (menu/close, play/pause, copy/copied).",
+  "how": "One icon morphs into the next on state change, 150 to 200ms.",
+  "avoid": "Icons wiggling on hover for no reason.",
+  "build": "SVG path morph or two-icon cross-fade with scale.",
+  "look": "animateicons.in; Lucide animated sets"
+ },
+ {
+  "id": "invite-team",
+  "kind": "screen",
+  "name": "Invite teammates",
+  "tags": [
+   "team",
+   "invite",
+   "collaboration",
+   "share",
+   "mvp"
+  ],
+  "when": "Multi-user products; the moment one user becomes a team.",
+  "how": "Invite by email with role preset to the safe default, paste many addresses at once, show pending invites with resend and revoke, and a shareable link with an expiry.",
+  "avoid": "Forcing invites during signup; roles nobody understands.",
+  "build": "Find parts: node refs.mjs ui find \"invite form email chips role select\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "invite form email chips role select"
+ },
+ {
+  "id": "billing-usage",
+  "kind": "screen",
+  "name": "Billing and usage",
+  "tags": [
+   "billing",
+   "usage",
+   "plan",
+   "subscription",
+   "invoice",
+   "mvp"
+  ],
+  "when": "Paid SaaS with metered or tiered plans.",
+  "how": "Current plan, what it costs next, usage against limits as bars with the date they reset, one upgrade action, invoices downloadable, card update in place.",
+  "avoid": "Hiding the cancel path; usage numbers with no limit beside them.",
+  "build": "Find parts: node refs.mjs ui find \"pricing plan usage progress invoice table\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "pricing plan usage progress invoice table"
+ },
+ {
+  "id": "cancel-flow",
+  "kind": "screen",
+  "name": "Cancel or downgrade",
+  "tags": [
+   "cancel",
+   "downgrade",
+   "churn",
+   "pause",
+   "mvp"
+  ],
+  "when": "Any subscription.",
+  "how": "One page: what they lose, an honest pause or cheaper option, one reason question (optional), then confirm. Done in two clicks.",
+  "avoid": "Guilt copy, hidden buttons, forced calls.",
+  "build": "Find parts: node refs.mjs ui find \"alert dialog radio group\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "alert dialog radio group"
+ },
+ {
+  "id": "profile-account",
+  "kind": "screen",
+  "name": "Profile and account",
+  "tags": [
+   "profile",
+   "account",
+   "avatar",
+   "security",
+   "mvp"
+  ],
+  "when": "Every signed-in product.",
+  "how": "Name, avatar, email with re-verify, password or passkeys, sessions list with sign out elsewhere, delete account with a typed confirmation.",
+  "avoid": "Mixing workspace settings into personal ones.",
+  "build": "Find parts: node refs.mjs ui find \"avatar upload form input\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "avatar upload form input"
+ },
+ {
+  "id": "api-keys",
+  "kind": "screen",
+  "name": "API keys and developer settings",
+  "tags": [
+   "api",
+   "keys",
+   "tokens",
+   "developer",
+   "webhook",
+   "mvp"
+  ],
+  "when": "Developer tools and platforms.",
+  "how": "Create key with name and scope, show the secret once with copy, list keys by last used, revoke with confirmation; webhooks with test send and delivery log.",
+  "avoid": "Showing full secrets again; keys with no names.",
+  "build": "Find parts: node refs.mjs ui find \"copy button table badge code block\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "copy button table badge code block"
+ },
+ {
+  "id": "search-results",
+  "kind": "screen",
+  "name": "Search with filters",
+  "tags": [
+   "search",
+   "filter",
+   "facet",
+   "results",
+   "mvp"
+  ],
+  "when": "Catalogues, marketplaces, docs, admin tools.",
+  "how": "Instant results as you type, facets with counts, filters reflected in the URL, highlighted matches, a useful no-results state with suggestions.",
+  "avoid": "Search that needs Enter; filters that reset on back.",
+  "build": "Find parts: node refs.mjs ui find \"search input combobox filter checkbox empty state\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "search input combobox filter checkbox empty state"
+ },
+ {
+  "id": "detail-page",
+  "kind": "screen",
+  "name": "Record detail page",
+  "tags": [
+   "detail",
+   "record",
+   "view",
+   "object",
+   "mvp"
+  ],
+  "when": "CRMs, admin tools, anything with records.",
+  "how": "Title and status up top with the 1 to 3 main actions, key facts in a side column, activity timeline, related records, edit in place.",
+  "avoid": "Wall of fields; every action in a menu.",
+  "build": "Find parts: node refs.mjs ui find \"page header details list timeline tabs\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "page header details list timeline tabs"
+ },
+ {
+  "id": "activity-feed",
+  "kind": "screen",
+  "name": "Activity feed and audit log",
+  "tags": [
+   "activity",
+   "feed",
+   "log",
+   "history",
+   "audit",
+   "mvp"
+  ],
+  "when": "Collaborative or regulated products.",
+  "how": "Grouped by day, actor avatar, verb, object link, relative time with absolute on hover, filters by person and type, infinite scroll.",
+  "avoid": "Raw event names; no way to filter.",
+  "build": "Find parts: node refs.mjs ui find \"timeline avatar feed\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "timeline avatar feed"
+ },
+ {
+  "id": "file-upload",
+  "kind": "screen",
+  "name": "File upload and import",
+  "tags": [
+   "upload",
+   "import",
+   "csv",
+   "dropzone",
+   "file",
+   "mvp"
+  ],
+  "when": "Products that start with the user's data.",
+  "how": "Drop zone plus button, per-file progress, preview, CSV column mapping with sample rows, errors per row with fix-in-place, resumable.",
+  "avoid": "Silent failures; all-or-nothing imports.",
+  "build": "Find parts: node refs.mjs ui find \"dropzone file upload progress table\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "dropzone file upload progress table"
+ },
+ {
+  "id": "data-table-power",
+  "kind": "screen",
+  "name": "Data table with bulk actions",
+  "tags": [
+   "table",
+   "bulk",
+   "select",
+   "sort",
+   "columns",
+   "mvp"
+  ],
+  "when": "Admin and operations tools.",
+  "how": "Sticky header, sort, column visibility, row selection with a bulk action bar, pagination or virtualised scroll, saved views, density toggle.",
+  "avoid": "Horizontal scroll with no frozen first column.",
+  "build": "Find parts: node refs.mjs ui find \"data table checkbox pagination dropdown\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "data table checkbox pagination dropdown"
+ },
+ {
+  "id": "calendar-scheduling",
+  "kind": "screen",
+  "name": "Calendar and booking",
+  "tags": [
+   "calendar",
+   "booking",
+   "schedule",
+   "appointment",
+   "slots",
+   "mvp"
+  ],
+  "when": "Booking, scheduling, rota products.",
+  "how": "Week view with free slots, time zone shown, pick a slot then confirm details, conflicts flagged, reschedule from the confirmation.",
+  "avoid": "Month view for picking times; no time zone.",
+  "build": "Find parts: node refs.mjs ui find \"calendar date picker time slots\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "calendar date picker time slots"
+ },
+ {
+  "id": "chat-messaging",
+  "kind": "screen",
+  "name": "Messaging thread",
+  "tags": [
+   "chat",
+   "messages",
+   "thread",
+   "inbox",
+   "mvp"
+  ],
+  "when": "Support, marketplaces, team chat.",
+  "how": "Conversation list with unread state, thread with day separators, composer with attachments, optimistic send, typing and read state, search.",
+  "avoid": "Losing a draft on navigation.",
+  "build": "Find parts: node refs.mjs ui find \"chat message input avatar\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "chat message input avatar"
+ },
+ {
+  "id": "ai-generation",
+  "kind": "screen",
+  "name": "AI generation with review",
+  "tags": [
+   "ai",
+   "generate",
+   "prompt",
+   "output",
+   "review",
+   "mvp"
+  ],
+  "when": "AI features that produce content.",
+  "how": "Prompt with examples, streaming output, stop button, versions to compare, edit and regenerate a part, cite sources, clear cost or limit.",
+  "avoid": "A blank prompt box; no way to undo a generation.",
+  "build": "Find parts: node refs.mjs ui find \"ai prompt input streaming text tabs\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "ai prompt input streaming text tabs"
+ },
+ {
+  "id": "approval-flow",
+  "kind": "screen",
+  "name": "Request and approval",
+  "tags": [
+   "approval",
+   "request",
+   "review",
+   "workflow",
+   "mvp"
+  ],
+  "when": "Ops, finance, HR, rota swaps.",
+  "how": "Request form with the policy checked live, approver sees context and one-click approve or decline with reason, requester notified, history kept.",
+  "avoid": "Approvals by email only; no reason on decline.",
+  "build": "Find parts: node refs.mjs ui find \"form badge timeline alert\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "form badge timeline alert"
+ },
+ {
+  "id": "status-page",
+  "kind": "screen",
+  "name": "Status and incidents",
+  "tags": [
+   "status",
+   "uptime",
+   "incidents",
+   "mvp"
+  ],
+  "when": "Infrastructure and SaaS.",
+  "how": "Overall status, components with 90-day bars, incident timeline with updates, subscribe by email.",
+  "avoid": "Green-everything pages that lag reality.",
+  "build": "Find parts: node refs.mjs ui find \"tracker status badge timeline\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "tracker status badge timeline"
+ },
+ {
+  "id": "changelog",
+  "kind": "screen",
+  "name": "Changelog and what's new",
+  "tags": [
+   "changelog",
+   "updates",
+   "release",
+   "notes",
+   "mvp"
+  ],
+  "when": "Products shipping often.",
+  "how": "Dated entries with a visual of each change, tags, a link from the in-app what's new badge, RSS.",
+  "avoid": "Version numbers with no explanation.",
+  "build": "Find parts: node refs.mjs ui find \"timeline badge card\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "timeline badge card"
+ },
+ {
+  "id": "help-center",
+  "kind": "screen",
+  "name": "Help and docs search",
+  "tags": [
+   "help",
+   "docs",
+   "knowledge",
+   "base",
+   "support",
+   "mvp"
+  ],
+  "when": "Products with support load.",
+  "how": "Search first, popular articles, categories, article with table of contents, was this helpful, contact as the last step.",
+  "avoid": "Contact form before search.",
+  "build": "Find parts: node refs.mjs ui find \"search command menu accordion\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "search command menu accordion"
+ },
+ {
+  "id": "referral",
+  "kind": "screen",
+  "name": "Referral and rewards",
+  "tags": [
+   "referral",
+   "invite",
+   "rewards",
+   "share",
+   "mvp"
+  ],
+  "when": "Consumer and prosumer growth.",
+  "how": "Personal link with copy, what both sides get, progress to the next reward, list of invited friends and their status.",
+  "avoid": "Vague rewards; no status.",
+  "build": "Find parts: node refs.mjs ui find \"copy button progress card\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "copy button progress card"
+ },
+ {
+  "id": "wizard-multistep",
+  "kind": "screen",
+  "name": "Multi-step form",
+  "tags": [
+   "wizard",
+   "steps",
+   "stepper",
+   "multi",
+   "step",
+   "form",
+   "mvp"
+  ],
+  "when": "Long setups (applications, quotes, onboarding of complex objects).",
+  "how": "Steps named by content, save as you go, back keeps answers, review page before submit, can leave and return.",
+  "avoid": "Losing answers on back; step counters with no names.",
+  "build": "Find parts: node refs.mjs ui find \"stepper form progress\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "stepper form progress"
+ },
+ {
+  "id": "map-locations",
+  "kind": "screen",
+  "name": "Map and locations",
+  "tags": [
+   "map",
+   "location",
+   "store",
+   "finder",
+   "delivery",
+   "area",
+   "mvp"
+  ],
+  "when": "Places, delivery, field services.",
+  "how": "List and map in sync, search by place, current location with permission asked in context, cluster markers, details in a side panel.",
+  "avoid": "Map without a list; asking for location on load.",
+  "build": "Find parts: node refs.mjs ui find \"map list card\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "map list card"
+ },
+ {
+  "id": "ecommerce-product",
+  "kind": "screen",
+  "name": "Product page",
+  "tags": [
+   "product",
+   "page",
+   "ecommerce",
+   "buy",
+   "add",
+   "to",
+   "cart",
+   "mvp"
+  ],
+  "when": "Shops.",
+  "how": "Real photos with zoom, price and variants near the title, delivery date, add to bag that confirms in place, reviews summary, details in tabs.",
+  "avoid": "Hidden shipping costs; carousels of tiny images.",
+  "build": "Find parts: node refs.mjs ui find \"product card image zoom carousel tabs\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "product card image zoom carousel tabs"
+ },
+ {
+  "id": "cart-drawer",
+  "kind": "screen",
+  "name": "Cart drawer",
+  "tags": [
+   "cart",
+   "bag",
+   "drawer",
+   "checkout",
+   "mvp"
+  ],
+  "when": "Shops.",
+  "how": "Slide-in drawer with line items, quantity steppers, free-shipping progress, total with taxes stated, checkout button, continue shopping.",
+  "avoid": "Full-page cart reloads.",
+  "build": "Find parts: node refs.mjs ui find \"drawer sheet cart number input\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "drawer sheet cart number input"
+ },
+ {
+  "id": "marketplace-listing",
+  "kind": "screen",
+  "name": "Marketplace listing",
+  "tags": [
+   "marketplace",
+   "listing",
+   "grid",
+   "filters",
+   "mvp"
+  ],
+  "when": "Two-sided marketplaces.",
+  "how": "Grid of real items with price and key fact, filters, save, seller trust info, map or list toggle.",
+  "avoid": "Stock photos; prices hidden behind clicks.",
+  "build": "Find parts: node refs.mjs ui find \"product card filter grid\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "product card filter grid"
+ },
+ {
+  "id": "admin-moderation",
+  "kind": "screen",
+  "name": "Moderation queue",
+  "tags": [
+   "moderation",
+   "queue",
+   "review",
+   "flag",
+   "mvp"
+  ],
+  "when": "Community and UGC products.",
+  "how": "Queue sorted by severity, item with context, keyboard shortcuts for approve and remove, reason codes, undo, stats.",
+  "avoid": "Mouse-only queues.",
+  "build": "Find parts: node refs.mjs ui find \"table kbd badge\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "table kbd badge"
+ },
+ {
+  "id": "analytics-explore",
+  "kind": "screen",
+  "name": "Analytics explorer",
+  "tags": [
+   "analytics",
+   "chart",
+   "explore",
+   "metrics",
+   "mvp"
+  ],
+  "when": "Data products and dashboards.",
+  "how": "One metric chosen, time range, breakdown by dimension, compare to previous period, chart and table in sync, export.",
+  "avoid": "Twelve charts with no question.",
+  "build": "Find parts: node refs.mjs ui find \"chart area bar date range select table\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "chart area bar date range select table"
+ },
+ {
+  "id": "permissions-roles",
+  "kind": "screen",
+  "name": "Roles and permissions",
+  "tags": [
+   "roles",
+   "permissions",
+   "access",
+   "rbac",
+   "mvp"
+  ],
+  "when": "Team products.",
+  "how": "Role list with plain-language summaries, a matrix only for advanced, per-member role change, audit of changes.",
+  "avoid": "Permission matrices as the first view.",
+  "build": "Find parts: node refs.mjs ui find \"table checkbox select\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "table checkbox select"
+ },
+ {
+  "id": "integrations-gallery",
+  "kind": "screen",
+  "name": "Integrations gallery",
+  "tags": [
+   "integrations",
+   "apps",
+   "connect",
+   "marketplace",
+   "mvp"
+  ],
+  "when": "Platforms with connectors.",
+  "how": "Searchable grid with real logos, categories, connected state, connect flow with scopes explained, configure after connect.",
+  "avoid": "Fake logos; connect buttons that do nothing.",
+  "build": "Find parts: node refs.mjs ui find \"card grid badge search\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "card grid badge search"
+ },
+ {
+  "id": "feedback-widget",
+  "kind": "screen",
+  "name": "In-app feedback",
+  "tags": [
+   "feedback",
+   "survey",
+   "nps",
+   "widget",
+   "mvp"
+  ],
+  "when": "Early products.",
+  "how": "Small trigger, one question, optional screenshot, thank-you state, never blocks work.",
+  "avoid": "Modal surveys on first load.",
+  "build": "Find parts: node refs.mjs ui find \"popover textarea\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "popover textarea"
+ },
+ {
+  "id": "error-pages",
+  "kind": "screen",
+  "name": "Error, offline and 404",
+  "tags": [
+   "error",
+   "404",
+   "offline",
+   "maintenance",
+   "mvp"
+  ],
+  "when": "Every product.",
+  "how": "Says what happened in plain words, what still works, one way forward (retry, search, home), keeps the brand voice.",
+  "avoid": "Jokes with no way out.",
+  "build": "Find parts: node refs.mjs ui find \"empty state button\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "empty state button"
+ },
+ {
+  "id": "landing-waitlist",
+  "kind": "screen",
+  "name": "Waitlist page",
+  "tags": [
+   "waitlist",
+   "signup",
+   "coming",
+   "soon",
+   "mvp"
+  ],
+  "when": "Pre-launch.",
+  "how": "What it is in one line, the working thing or a real preview, email field with honest expectations (when, how often), confirmation with position or share.",
+  "avoid": "Countdown timers and vague promises.",
+  "build": "Find parts: node refs.mjs ui find \"newsletter signup input\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "newsletter signup input"
+ },
+ {
+  "id": "portfolio-case",
+  "kind": "screen",
+  "name": "Case study page",
+  "tags": [
+   "case",
+   "study",
+   "portfolio",
+   "project",
+   "mvp"
+  ],
+  "when": "Studios and freelancers.",
+  "how": "Outcome first, the problem, the work with large real images, the process in brief, credits, next project.",
+  "avoid": "Process theatre with no result.",
+  "build": "Find parts: node refs.mjs ui find \"media gallery section\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "media gallery section"
+ },
+ {
+  "id": "restaurant-menu",
+  "kind": "screen",
+  "name": "Menu and booking",
+  "tags": [
+   "restaurant",
+   "menu",
+   "booking",
+   "cafe",
+   "mvp"
+  ],
+  "when": "Restaurants, cafes, bars.",
+  "how": "Opening hours and address up top, the menu as real text, booking or order button, photos of the actual food and room.",
+  "avoid": "Menus as PDFs; stock food photos.",
+  "build": "Find parts: node refs.mjs ui find \"card tabs calendar\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "card tabs calendar"
+ },
+ {
+  "id": "event-page",
+  "kind": "screen",
+  "name": "Event page",
+  "tags": [
+   "event",
+   "conference",
+   "ticket",
+   "schedule",
+   "mvp"
+  ],
+  "when": "Events and conferences.",
+  "how": "Date, place and price above the fold, agenda by track, speakers with real photos, ticket tiers, travel info.",
+  "avoid": "Speaker walls with no agenda.",
+  "build": "Find parts: node refs.mjs ui find \"tabs card pricing timeline\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "tabs card pricing timeline"
+ },
+ {
+  "id": "dashboard-home-ops",
+  "kind": "screen",
+  "name": "Ops home",
+  "tags": [
+   "dashboard",
+   "home",
+   "overview",
+   "ops",
+   "mvp"
+  ],
+  "when": "Internal tools.",
+  "how": "What needs me today first (tasks, alerts), then key numbers with trend, then recent activity; everything links to the thing.",
+  "avoid": "Vanity metrics first.",
+  "build": "Find parts: node refs.mjs ui find \"stat card list badge chart\"",
+  "look": "Mobbin, SaaSUI and Refero (search the screen name); 21st.dev and the component index (refs.mjs ui find)",
+  "ui": "stat card list badge chart"
+ }
+]

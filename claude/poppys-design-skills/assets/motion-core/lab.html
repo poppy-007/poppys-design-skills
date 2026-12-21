@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Motion Lab</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23172236'/%3E%3Cpath d='M16 2 30 16 16 30 2 16Z' fill='%23a9f5bc'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./lab.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brandmark"><span>✳</span> Motion Lab</div>
+      <p>Poppy's Design Skills</p>
+      <button id="run">Check all</button>
+    </header>
+    <main>
+      <aside><nav aria-label="Studies"></nav></aside>
+      <article>
+        <div class="headline">
+          <h1></h1>
+          <p id="detail"></p>
+        </div>
+        <div id="stage" class="stage"></div>
+        <div class="actions">
+          <button id="previous">← Previous</button
+          ><button id="reset">Reset</button
+          ><button id="check-study">Check study</button
+          ><button id="next">Next →</button>
+        </div>
+        <output id="status" aria-live="polite"></output>
+      </article>
+    </main>
+    <section id="report" hidden>
+      <h2>Browser verification</h2>
+      <p id="summary"></p>
+      <div id="cards"></div>
+      <button id="back">Back to study</button>
+    </section>
+    <script type="module" src="./lab.mjs"></script>
+  </body>
+</html>

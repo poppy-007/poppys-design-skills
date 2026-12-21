@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directions</title>
+<meta name="description" content="Compare design directions side by side.">
+<style>
+  /* Variant picker: copy next to the variant pages, list them in VARIANTS, open in a browser.
+     Keys: 1-9 pick, S toggles side by side, D/M desktop or mobile width. Not shipped to users. */
+  :root { --bg: #101113; --fg: #f2f2f0; --muted: #a9aaa6; --line: #2a2b2e; --accent: #f2f2f0; --font: system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 16px/1.4 var(--font); overflow-x: clip; }
+  header { display: flex; gap: 8px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  button { font: inherit; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; transition: background-color 120ms ease-out; }
+  button:hover { background: var(--line); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  .note { color: var(--muted); margin-left: auto; }
+  main { display: grid; gap: 12px; padding: 12px; height: calc(100% - 58px); }
+  main.side { grid-auto-flow: column; grid-auto-columns: 1fr; }
+  figure { margin: 0; display: grid; grid-template-rows: auto 1fr; min-height: 0; }
+  figcaption { color: var(--muted); padding: 0 0 8px; }
+  iframe { width: 100%; height: 100%; border: 1px solid var(--line); border-radius: 8px; background: #fff; justify-self: center; }
+  main.mobile iframe { width: 390px; max-width: 100%; }
+  @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+</style>
+</head>
+<body>
+<header id="bar"></header>
+<main id="stage"></main>
+<script>
+  // Edit this list: one entry per direction (file next to this page, or a URL).
+  const VARIANTS = [
+    { file: "a/index.html", name: "A" },
+    { file: "b/index.html", name: "B" },
+    { file: "c/index.html", name: "C" },
+  ];
+  const bar = document.getElementById("bar"), stage = document.getElementById("stage");
+  let current = 0, side = false, mobile = false;
+  const btn = (label, onClick, pressed) => { const b = document.createElement("button"); b.textContent = label; b.addEventListener("click", onClick); if (pressed !== undefined) b.setAttribute("aria-pressed", String(pressed)); return b; };
+  function render() {
+    bar.replaceChildren(
+      ...VARIANTS.map((v, i) => btn(`${i + 1} · ${v.name}`, () => { current = i; side = false; render(); }, !side && i === current)),
+      btn("Side by side (S)", () => { side = !side; render(); }, side),
+      btn(mobile ? "Mobile (M)" : "Desktop (D)", () => { mobile = !mobile; render(); }),
+    );
+    const note = document.createElement("span"); note.className = "note"; note.textContent = "Pick by structure first, then style."; bar.append(note);
+    stage.className = (side ? "side " : "") + (mobile ? "mobile" : "");
+    const list = side ? VARIANTS : [VARIANTS[current]];
+    stage.replaceChildren(...list.map((v) => { const f = document.createElement("figure"); const c = document.createElement("figcaption"); c.textContent = v.name; const fr = document.createElement("iframe"); fr.src = v.file; fr.title = v.name; f.append(c, fr); return f; }));
+  }
+  addEventListener("keydown", (e) => {
+    if (e.target.closest && e.target.closest("iframe")) return;
+    const n = Number(e.key); if (n >= 1 && n <= VARIANTS.length) { current = n - 1; side = false; render(); }
+    if (e.key === "s" || e.key === "S") { side = !side; render(); }
+    if (e.key === "m" || e.key === "M") { mobile = true; render(); }
+    if (e.key === "d" || e.key === "D") { mobile = false; render(); }
+  });
+  render();
+</script>
+</body>
+</html>

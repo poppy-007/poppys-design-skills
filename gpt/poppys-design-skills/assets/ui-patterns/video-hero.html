@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Video hero starter · Poppy's Design Skills</title>
+<meta name="description" content="Starter for a full-bleed background video hero: poster first, muted autoplay, scrim, pause control, phone crop and a still for reduced motion.">
+<meta property="og:title" content="Video hero starter">
+<meta property="og:description" content="Background video hero with poster, scrim, pause control and reduced-motion still.">
+<meta property="og:image" content="video/poster.jpg">
+<meta name="theme-color" content="#11181d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2311181d'/%3E%3Cpath d='M12 10l10 6-10 6z' fill='%23d9a066'/%3E%3C/svg%3E">
+<!-- Starter from poppys-design-skills (references/video-hero.md). video/hero.mp4 is a generated stand-in:
+     replace it with the project's own footage (images.mjs video "<subject>") and restyle every token. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;600&display=swap">
+<style>
+:root {
+  --color-ground: #11181d; --color-ground-2: #18232a; --color-ink: #f2ede6; --color-muted: #b9c2c4;
+  --color-accent: #d9a066; --color-accent-ink: #1a1208; --color-line: rgb(242 237 230 / 0.16); --color-accent-hover: color-mix(in oklab, #d9a066 88%, white);
+  --scrim: rgb(17 24 29 / 0.78); --scrim-mid: rgb(17 24 29 / 0.55); --scrim-low: rgb(17 24 29 / 0.25); --scrim-soft: rgb(17 24 29 / 0); --glass: rgb(17 24 29 / 0.5);
+  --font-display: "Gloock", "Hoefler Text", serif; --font-body: "Hanken Grotesk", system-ui, sans-serif;
+  --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
+  --radius: 999px; --container: 1200px; --gutter: clamp(16px, 4vw, 48px);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --dur-micro: 140ms; --dur-short: 220ms; --dur-reveal: 1600ms;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-x: clip; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
+body { margin: 0; overflow-x: clip; background: var(--color-ground); color: var(--color-ink); font: 400 1.0625rem/1.6 var(--font-body); }
+a, button { touch-action: manipulation; }
+button { -webkit-user-select: none; user-select: none; font: inherit; }
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+/* ---- the hero: ground colour first, poster second, video last ---- */
+.vhero { position: relative; isolation: isolate; min-height: 100vh; min-height: 100svh; display: grid; align-content: end; overflow: clip; background: var(--color-ground); }
+.vhero__media { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; pointer-events: none;
+  opacity: 0; transform: scale(1.04); transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
+.vhero__media.is-ready { opacity: 1; transform: none; }
+/* scrim: only where the copy sits, many stops so it never bands */
+.vhero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, var(--scrim) 0%, var(--scrim-mid) 38%, var(--scrim-soft) 70%),
+              linear-gradient(0deg, var(--color-ground) 0%, var(--scrim-mid) 12%, var(--scrim-soft) 34%); }
+.vhero__inner { width: min(var(--container), 100% - 2 * var(--gutter)); margin-inline: auto; padding-block: var(--space-9) var(--space-8); padding-bottom: calc(var(--space-8) + env(safe-area-inset-bottom, 0px)); }
+.vhero h1 { font: 400 clamp(2.75rem, 6vw + 1rem, 6rem)/0.98 var(--font-display); letter-spacing: -0.02em; margin: 0 0 var(--space-5); max-width: 12ch; text-wrap: balance; }
+.vhero p { margin: 0 0 var(--space-6); max-width: 36ch; color: var(--color-muted); font-size: 1.1875rem; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-5); border-radius: var(--radius); border: 1px solid transparent; text-decoration: none; font-weight: 600;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--ghost { color: var(--color-ink); border-color: var(--color-line); }
+.btn:active { transform: scale(0.97); }
+.btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover { background: var(--color-accent-hover); }
+  .btn--ghost:hover { background: var(--color-line); }
+}
+/* pause control: moving content longer than 5 seconds needs one (WCAG 2.2.2) */
+.vhero__pause { position: absolute; right: var(--gutter); bottom: calc(var(--space-6) + env(safe-area-inset-bottom, 0px)); width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--glass); border: 1px solid var(--color-line); color: var(--color-ink); cursor: pointer;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background-color var(--dur-micro) var(--ease-out); }
+.vhero__pause:active { transform: scale(0.94); }
+.vhero__pause svg { width: 16px; height: 16px; }
+.vhero__pause .i-play, .vhero__pause[aria-pressed="true"] .i-pause { display: none; }
+.vhero__pause[aria-pressed="true"] .i-play { display: block; }
+.is-still ~ .vhero__pause { display: none; }
+
+.next { width: min(var(--container), 100% - 2 * var(--gutter)); margin: 0 auto; padding-block: var(--space-9); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); border-top: 1px solid var(--color-line); }
+.next h2 { font: 400 clamp(1.75rem, 2vw + 1rem, 2.5rem)/1.1 var(--font-display); margin: 0; text-wrap: balance; }
+.next p { margin: 0; color: var(--color-muted); max-width: 60ch; }
+
+@media (max-width: 720px) {
+  .vhero__media { object-position: 62% center; }
+  .vhero::after { background: linear-gradient(0deg, var(--color-ground) 0%, var(--scrim) 30%, var(--scrim-low) 70%, var(--scrim-mid) 100%); }
+  .next { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vhero__media { transition: none; opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="vhero" aria-labelledby="vh-title">
+    <video class="vhero__media" poster="video/poster.jpg" data-src="video/hero.mp4" data-src-small="video/hero-720.mp4"
+           autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <div class="vhero__inner">
+      <h1 id="vh-title">Light that stays after dark</h1>
+      <p>One sentence about what the visitor gets, in the product’s own words.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#next">Primary action</a>
+        <a class="btn btn--ghost" href="#next">Secondary</a>
+      </div>
+    </div>
+    <button class="vhero__pause" type="button" aria-pressed="false" aria-label="Pause background video">
+      <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3v10M11.5 3v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.5 8z" fill="currentColor"/></svg>
+    </button>
+  </section>
+  <section class="next" id="next">
+    <h2>The section after the hero starts on solid ground</h2>
+    <p>The hero fades into the page colour at the bottom, so the next section begins without a seam. Keep video to the hero; the rest of the page is still.</p>
+  </section>
+</main>
+<script type="module">
+  import { mountVideo } from "./video.mjs";
+  const video = document.querySelector(".vhero__media");
+  mountVideo(video);
+  const pause = document.querySelector(".vhero__pause");
+  pause.addEventListener("click", () => {
+    const paused = pause.getAttribute("aria-pressed") !== "true";
+    pause.setAttribute("aria-pressed", String(paused));
+    pause.setAttribute("aria-label", paused ? "Play background video" : "Pause background video");
+    paused ? video.pause() : video.play().catch(() => {});
+    video.dataset.userPaused = paused ? "1" : "";
+  });
+  // a visitor's pause wins over the off-screen observer
+  video.addEventListener("play", () => { if (video.dataset.userPaused) video.pause(); });
+</script>
+</body>
+</html>

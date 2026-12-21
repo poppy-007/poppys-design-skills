@@ -1,0 +1,15 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://images-api.nasa.gov/search?q=ocean%20waves&media_type=video&page_size=2"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": "{\"collection\":{\"version\":\"1.1\",\"href\":\"http://images-api.nasa.gov/search?q=ocean%20waves&media_type=video&page_size=2\",\"items\":[{\"href\":\"https://images-assets.nasa.gov/video/GSFC_20161212_Tidal_m12450_Magnetic/collection.json\",\"data\":[{\"title\":\"Ocean Tides and Magnetic Fields\",\"nasa_id\":\"GSFC_20161212_Tidal_m12450_Magnetic\",\"media_type\":\"video\",\"center\":\"GSFC\",\"date_created\":\"2016-12-12T00:00:00Z\",\"description\":\"Earth's magnetic field is built up from many contributing sources ranging from the planet's core to the magnetosphere in space.\",\"secondary_creator\":\"Matthew R. Radcliff, Brian Monroe, Kate Ramsayer, Robert H. Tyler, Terence J. Sabaka, Michael Lentz, Mike Velle\"}],\"links\":[{\"href\":\"https://images-assets.nasa.gov/video/GSFC_20161212_Tidal_m12450_Magnetic/GSFC_20161212_Tidal_m12450_Magnetic~large.jpg\",\"rel\":\"alternate\",\"render\":\"image\"}]},{\"href\":\"https://images-assets.nasa.gov/video/GSFC_20170526_ElNino_m12601_3D/collection.json\",\"data\":[{\"title\":\"A 3D Look at the 2015 El Niño\",\"nasa_id\":\"GSFC_20170526_ElNino_m12601_3D\",\"media_type\":\"video\",\"center\":\"GSFC\",\"date_created\":\"2017-05-26T00:00:00Z\",\"description\":\"El Niño is a recurring climate pattern characterized by warmer than usual ocean temperatures in the equatorial Pacific.\",\"secondary_creator\":\"Matthew R. Radcliff, Robin Kovach, Samson K. Reiny, Lori Perkins, Steven Pawson, Kasha Patel\"}],\"links\":[{\"href\":\"https://images-assets.nasa.gov/video/GSFC_20170526_ElNino_m12601_3D/GSFC_20170526_ElNino_m12601_3D~large.jpg\",\"rel\":\"alternate\",\"render\":\"image\"}]}],\"metadata\":{\"total_hits\":7}}}",
+    "note": "Recorded in a browser on 2026-12-21 (the cloud machine was throttled); trimmed to the fields the scripts read."
+  },
+  "recorded": "2026-12-21T12:31:07.300Z"
+}

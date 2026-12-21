@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shader backgrounds · Paper Shaders picker</title>
+<meta name="description" content="Pick a moving shader background (Paper Shaders) for a hero: shader, preset, speed, colours, with the CSS fallback and reduced-motion still frame.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e0f12'/%3E%3Ccircle cx='12' cy='13' r='8' fill='%235bc0be'/%3E%3Ccircle cx='20' cy='19' r='8' fill='%23f2a65a' fill-opacity='.8'/%3E%3C/svg%3E">
+<meta property="og:title" content="Shader backgrounds picker">
+<meta property="og:description" content="Paper Shaders on a plain page, with fallback and reduced motion.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --ink: #f4f1ea; --ink-2: #c9c5bb; --ground: #0e0f12; --panel: #17181d; --line: #2a2c33; --accent: #5bc0be;
+    --font: "Inter", ui-sans-serif, system-ui, sans-serif; --mono: ui-monospace, "SF Mono", Menlo, monospace;
+    --r-1: 8px; --r-2: 14px; --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-6: 24px; --s-8: 32px; --s-12: 48px;
+    --dur-1: 150ms; --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; overflow-x: clip; background: var(--ground); color: var(--ink); font: 16px/1.5 var(--font); }
+  .hero {
+    min-height: min(78vh, 720px); display: grid; align-content: end; padding: var(--s-12) clamp(var(--s-6), 5vw, 80px);
+    /* the fallback: shows with no WebGL2, before the first frame and in print */
+    background: radial-gradient(120% 90% at 20% 10%, #1c2541 0%, transparent 60%), radial-gradient(90% 80% at 85% 70%, #3a506b 0%, transparent 55%), var(--ground);
+  }
+  .hero h1 { margin: 0 0 var(--s-3); font-size: clamp(40px, 7vw, 88px); line-height: 1; letter-spacing: -0.02em; max-width: 12ch; text-wrap: balance; }
+  .hero p { margin: 0; max-width: 46ch; color: var(--ink); }
+  /* a scrim keeps text readable whatever the shader paints */
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to top, rgb(14 15 18 / 0.72), rgb(14 15 18 / 0) 60%); }
+  .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--s-4); padding: var(--s-6) clamp(var(--s-6), 5vw, 80px) var(--s-12); }
+  label { display: grid; gap: var(--s-1); font-size: 14px; color: var(--ink-2); }
+  select, input[type="range"], button { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-1); min-height: 44px; padding: 0 var(--s-3); transition: border-color var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out); }
+  input[type="range"] { padding: 0; accent-color: var(--accent); }
+  select:hover, button:hover { border-color: #444750; }
+  button:active { background: #1f2026; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .about { grid-column: 1 / -1; margin: 0; color: var(--ink-2); font-size: 15px; max-width: 70ch; }
+  code { font-family: var(--mono); font-size: 14px; }
+  .note { grid-column: 1 / -1; margin: 0; font-size: 14px; color: var(--ink-2); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero" id="hero" aria-labelledby="t">
+    <div>
+      <h1 id="t">A moving ground, chosen on purpose</h1>
+      <p>Pick a shader and preset, tune speed and colours, then copy the call. The CSS gradient behind it is the fallback.</p>
+    </div>
+  </section>
+  <form class="controls" id="controls" aria-label="Shader settings">
+    <label>Shader <select id="shader"></select></label>
+    <label>Preset <select id="preset"></select></label>
+    <label>Speed <input id="speed" type="range" min="0" max="2" step="0.05" value="0.4"></label>
+    <label>Play <button type="button" id="toggle" aria-pressed="false">Pause</button></label>
+    <p class="about" id="about"></p>
+    <p class="note"><code id="call"></code></p>
+  </form>
+</main>
+<script type="module">
+  import { mountPaper, paperShaders } from "./paper.mjs";
+  const $ = (id) => document.getElementById(id);
+  // image shaders need a picture; the picker shows the procedural ones
+  const list = paperShaders().filter((s) => !s.image || ["paper-texture", "liquid-metal", "gem-smoke"].includes(s.name));
+  for (const s of list) $("shader").add(new Option(s.name, s.name));
+  $("shader").value = new URLSearchParams(location.search).get("shader") || "mesh-gradient";
+  let bg = null;
+  async function show() {
+    const s = list.find((x) => x.name === $("shader").value);
+    if ($("preset").dataset.for !== s.name) { $("preset").replaceChildren(...s.presets.map((p) => new Option(p, p))); $("preset").dataset.for = s.name; }
+    $("about").textContent = s.description;
+    bg?.destroy();
+    const params = { preset: $("preset").value, speed: +$("speed").value };
+    // ?preserve=1 keeps the drawing buffer so a test can read pixels back
+    bg = await mountPaper($("hero"), s.name, params, new URLSearchParams(location.search).has("preserve") ? { contextAttributes: { preserveDrawingBuffer: true } } : {});
+    $("toggle").disabled = bg.fallback;
+    $("call").textContent = `await mountPaper(el, "${s.name}", ${JSON.stringify(params)})${bg.fallback ? "   // no WebGL2 here: the CSS fallback shows" : ""}`;
+    document.documentElement.dataset.ready = "1";
+  }
+  $("shader").addEventListener("change", () => { $("preset").dataset.for = ""; show(); });
+  $("preset").addEventListener("change", show);
+  $("speed").addEventListener("input", () => { bg?.update({ speed: +$("speed").value }); $("call").textContent = $("call").textContent.replace(/"speed":[\d.]+/, `"speed":${$("speed").value}`); });
+  $("toggle").addEventListener("click", (e) => { const p = e.currentTarget.getAttribute("aria-pressed") === "true"; p ? bg.play() : bg.pause(); e.currentTarget.setAttribute("aria-pressed", String(!p)); e.currentTarget.textContent = p ? "Pause" : "Play"; });
+  show();
+</script>
+</body>
+</html>

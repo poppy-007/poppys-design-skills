@@ -1,0 +1,15 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://images-assets.nasa.gov/video/GSFC_20170526_ElNino_m12601_3D/collection.json"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": "[\"http://images-assets.nasa.gov/video/GSFC_20170526_ElNino_m12601_3D/GSFC_20170526_ElNino_m12601_3D~orig.mp4\", \"http://images-assets.nasa.gov/video/GSFC_20170526_ElNino_m12601_3D/GSFC_20170526_ElNino_m12601_3D.vtt\", \"http://images-assets.nasa.gov/video/GSFC_20170526_ElNino_m12601_3D/GSFC_20170526_ElNino_m12601_3D~large.mp4\", \"http://images-assets.nasa.gov/video/GSFC_20170526_ElNino_m12601_3D/GSFC_20170526_ElNino_m12601_3D~medium.mp4\", \"http://images-assets.nasa.gov/video/GSFC_20170526_ElNino_m12601_3D/GSFC_20170526_ElNino_m12601_3D~mobile.mp4\", \"http://images-assets.nasa.gov/video/GSFC_20170526_ElNino_m12601_3D/GSFC_20170526_ElNino_m12601_3D~preview.mp4\", \"http://images-assets.nasa.gov/video/GSFC_20170526_ElNino_m12601_3D/GSFC_20170526_ElNino_m12601_3D~small.mp4\", \"http://images-assets.nasa.gov/video/GSFC_20170526_ElNino_m12601_3D/metadata.json\", \"http://images-assets.nasa.gov/video/GSFC_20170526_ElNino_m12601_3D/GSFC_20170526_ElNino_m12601_3D~large.jpg\"]",
+    "note": "Recorded in a browser on 2026-12-21 (the cloud machine was throttled); trimmed to the fields the scripts read."
+  },
+  "recorded": "2026-12-21T12:31:07.387Z"
+}

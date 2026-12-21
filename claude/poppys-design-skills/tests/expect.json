@@ -1,0 +1,30 @@
+{
+  "about": "Known-good and known-bad pages. Good pages must stay at 0 FAIL; every listed rule must keep firing on the bad page. A change here is a decision, not a fix: say why in HANDOFF.md.",
+  "good": {
+    "pages": ["../assets/ui-patterns/bento.html", "../assets/ui-patterns/skeleton.html", "../assets/ui-patterns/dashboard.html", "../assets/ui-patterns/video-hero.html"],
+    "maxFail": 0
+  },
+  "bad": {
+    "page": "fixtures/bad.html",
+    "checkPage": {
+      "mustFail": ["overflow", "contrast", "a11y", "motion", "focus", "zoom", "head", "console"],
+      "mustWarn": ["gradient-text", "hero-badge", "glow", "copy", "proof"]
+    },
+    "lintStatic": {
+      "mustFail": ["transition-all", "outline-none", "img-alt", "emoji-icon", "zoom-disabled", "motion"],
+      "mustWarn": ["purple-gradient", "caption", "gradient-text"]
+    }
+  },
+  "media": [
+    { "name": "video search, Commons (480p transcode + original to re-encode)", "args": ["video", "ocean waves", "--count", "1", "--provider", "commons"], "exit": 0,
+      "stdout": ["Ocean_surface_waves_08", "CC0", "re-encode the 1920px original"], "credits": "credits.json", "creditLicense": "CC0" },
+    { "name": "video search, NASA fallback", "args": ["video", "ocean waves", "--count", "1", "--provider", "nasa"], "exit": 0,
+      "stdout": ["~large.mp4", "images.nasa.gov/details/GSFC_20161212_Tidal_m12450_Magnetic"], "credits": "credits.json", "creditLicense": "NASA media" },
+    { "name": "video search, auto skips a provider with no recording and uses the next", "args": ["video", "ocean waves", "--count", "1"], "exit": 0,
+      "stdout": ["Ocean_surface_waves_08"] },
+    { "name": "photo search, Commons, credits recorded", "args": ["search", "green coffee sacks", "--count", "1", "--provider", "commons"], "exit": 0,
+      "stdout": ["Green_Decaffeinated_Brazilian_Coffee_Sack", "CC BY-SA 3.0"], "credits": "credits.json", "creditLicense": "CC BY-SA 3.0" },
+    { "name": "unrecorded query fails loudly, never reaches the network", "args": ["video", "kittens", "--count", "1", "--provider", "commons"], "exit": 1,
+      "stderr": ["no recording for GET", "IWM_NET=replay never touches the network"] }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Poppy's Design Skills"
+  short_description: "Premium websites and MVPs: brief, real images, build, review"
+  default_prompt: "Use $poppys-design-skills to build a premium website or working MVP for my idea, with one signature interaction."
