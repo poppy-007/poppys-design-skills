@@ -56,6 +56,8 @@ Since December 2026 many Commons videos have transcodes only up to 480p. The par
 
 Other settings: `IWM_NET_RETRIES`, `IWM_NET_BASE_MS`, `IWM_NET_GAP_MS`, `IWM_NET_STATE`, `IWM_NET_CACHE`, `IMAGES_CONTACT`.
 
+Recording and cache directories encode URL authorities so explicit ports and IPv6 addresses are valid filenames across Windows and POSIX. Ordinary domain directory names are unchanged. On POSIX, recordings and caches created with older unencoded authority names remain readable.
+
 ## Adding or refreshing a recording
 
 When a live API refuses this machine, fetch the JSON another way and save it as a recording:
