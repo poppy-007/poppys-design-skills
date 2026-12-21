@@ -89,21 +89,33 @@ function blockedError(host, status, until) {
   e.blocked = true; e.status = status; e.until = until; e.host = host; return e;
 }
 
-function cassettePath(method, url) { const k = keyOf(method, url); return { ...k, file: path.join(cassetteDir(), k.host, k.file) }; }
-function readCassette(method, url) { const c = cassettePath(method, url); return fs.existsSync(c.file) ? JSON.parse(fs.readFileSync(c.file, "utf8")) : null; }
+// Encode the URL authority so explicit ports and IPv6 work on Windows too.
+// Ordinary domain names keep their existing directory names.
+function storedPath(root, key) { return path.join(root, encodeURIComponent(key.host), key.file); }
+function readablePath(root, key) {
+  const file = storedPath(root, key);
+  // Older POSIX recordings may already use an unencoded authority.
+  if (process.platform === "win32" || fs.existsSync(file)) return file;
+  return path.join(root, key.host, key.file);
+}
+function cassettePath(method, url) { const k = keyOf(method, url); return { ...k, file: storedPath(cassetteDir(), k) }; }
+function readCassette(method, url) {
+  const k = keyOf(method, url), file = readablePath(cassetteDir(), k);
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
+}
 function writeCassette(method, url, res) {
   const c = cassettePath(method, url); fs.mkdirSync(path.dirname(c.file), { recursive: true });
   fs.writeFileSync(c.file, JSON.stringify({ request: { method, url: c.url }, response: res, recorded: new Date().toISOString() }, null, 2) + "\n");
 }
 function readCache(method, url) {
   const ttl = +env("IWM_NET_TTL_H", 24); if (!ttl) return null;
-  const k = keyOf(method, url), f = path.join(cacheDir(), k.host, k.file);
+  const k = keyOf(method, url), f = readablePath(cacheDir(), k);
   try { const st = fs.statSync(f); if (Date.now() - st.mtimeMs < ttl * 3600e3) return JSON.parse(fs.readFileSync(f, "utf8")).response; } catch {}
   return null;
 }
 function writeCache(method, url, res) {
   if (!+env("IWM_NET_TTL_H", 24)) return;
-  const k = keyOf(method, url), f = path.join(cacheDir(), k.host, k.file);
+  const k = keyOf(method, url), f = storedPath(cacheDir(), k);
   try { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify({ request: { method, url: k.url }, response: res })); } catch {}
 }
 

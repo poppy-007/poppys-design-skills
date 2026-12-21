@@ -118,12 +118,24 @@ const suites = {
         set("IWM_NET", "replay");
         const again = await net.getJSON(`${base}/rec?q=coffee&key=SECRET123`);
         ok(JSON.stringify(again) === JSON.stringify(live), "replayed body differs from the recording");
+        ok(hits["/rec"] === 1, "replay made another request");
         const files = fs.readdirSync(cas, { recursive: true }).filter((f) => String(f).endsWith(".json"));
+        const authority = new URL(base).host;
+        ok(files.some((f) => path.dirname(String(f)) === encodeURIComponent(authority)), "recording directory must use a portable encoded authority");
         const all = files.map((f) => fs.readFileSync(path.join(cas, String(f)), "utf8")).join("\n");
         ok(live.authSent, "Authorization header was not sent"); ok(!all.includes("SECRET123"), "API key found in a recording"); ok(!all.includes("SECRET456"), "Authorization header found in a recording");
+        const ipv6 = "http://[::1]:8080/saved";
+        const saved = net.saveRecording(ipv6, '{"portable":true}');
+        ok(path.basename(path.dirname(saved)) === encodeURIComponent(new URL(ipv6).host), "IPv6 recording path is not portable");
+        ok((await net.getJSON(ipv6)).portable, "IPv6 recording could not be replayed");
+        if (process.platform !== "win32") {
+          fs.renameSync(path.join(cas, encodeURIComponent(authority)), path.join(cas, authority));
+          const legacy = await net.getJSON(`${base}/rec?q=coffee&key=SECRET123`);
+          ok(JSON.stringify(legacy) === JSON.stringify(live), "legacy POSIX recording could not be replayed");
+        }
         let miss; try { await net.getJSON(`${base}/never`); } catch (e) { miss = e; }
         ok(miss?.replayMiss, "an unrecorded URL must throw NetReplayMiss in replay mode");
-        return `${files.length} recording(s), key redacted`;
+        return "portable port/IPv6 paths, key redacted";
       });
       await check("net", "repeat lookups come from the cache", async () => {
         set("IWM_NET", "live"); set("IWM_NET_TTL_H", "1");
